@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wwYNfYGq5B2Qyq1oStSNxPpT9/R8GKPeHrRvciMIswI='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Nómina</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nómina">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#F1F4F3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0D1215" media="(prefers-color-scheme: dark)">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="icon" href="data:image/png;base64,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">
+<style>:root{
+  --bg:#F1F4F3;--surface:#FFFFFF;--surface-2:#E7ECEA;--ink:#141A1F;--muted:#5B6870;--line:#D4DCD9;
+  --accent:#2742E8;--accent-soft:#E3E8FF;--accent-ink:#FFFFFF;
+  --net:#0E8656;--tax:#CF4436;--soc:#7A52CC;--health:#1B8FB5;--gross:#AE7A12;--warn:#B87F04;
+  --body:-apple-system,"SF Pro Text","Segoe UI",system-ui,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;--r:14px;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0D1215;--surface:#151C20;--surface-2:#1D262B;--ink:#E6ECEE;--muted:#8C9AA2;--line:#28333A;
+  --accent:#8193FF;--accent-soft:#1F2647;--accent-ink:#0D1215;
+  --net:#3CC48A;--tax:#FF7A6B;--soc:#B197FC;--health:#5CC8E8;--gross:#E6B54A;--warn:#F0B429;color-scheme:dark}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;overscroll-behavior:none;background:var(--bg)}
+body{color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.45;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+.num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+#app{height:100dvh;display:flex;flex-direction:column}
+.wrap{max-width:640px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+header.top{flex:none;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header.top .wrap{display:flex;align-items:center;gap:10px;padding-block:10px}
+.brand{font-weight:800;font-size:19px;letter-spacing:-.02em;flex:1;min-width:0}
+.brand small{display:block;font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.monthnav{display:flex;align-items:center;gap:2px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px}
+.monthnav button{border:0;background:none;height:32px;border-radius:999px;display:grid;place-items:center;color:var(--muted)}
+.monthnav button.arr{width:32px;font-size:18px}
+.monthnav button.lbl{font-weight:700;font-size:14px;min-width:92px;color:var(--ink);padding:0 6px}
+.iconbtn{border:1px solid var(--line);background:var(--surface);width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--muted);flex:none}
+main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-block:16px 28px}
+main>.wrap{display:flex;flex-direction:column;gap:18px}
+h2{font-weight:700;font-size:17px;margin:0;letter-spacing:-.01em}
+.label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}.small{font-size:12.5px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.spread{justify-content:space-between}
+.banner{border-radius:12px;padding:10px 14px;font-size:13px;background:var(--accent-soft);display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.banner.warn{background:color-mix(in srgb,var(--warn) 16%,var(--surface))}
+.banner.ok{background:color-mix(in srgb,var(--net) 14%,var(--surface))}
+.hero .big{font-family:var(--mono);font-weight:700;font-size:clamp(34px,10vw,48px);letter-spacing:-.04em;line-height:1.05}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--surface-2);color:var(--muted);border:0}
+.chip.on{background:var(--accent);color:var(--accent-ink)}
+.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--surface-2)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.kpis>div{background:var(--surface);padding:11px 12px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.kpis .v{font-family:var(--mono);font-weight:700;font-size:14.5px;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpis .k{font-size:11px;color:var(--muted);font-weight:600}
+.split{display:flex;height:14px;border-radius:999px;overflow:hidden;background:var(--surface-2)}
+.split i{display:block;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12px;color:var(--muted)}
+.legend b{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.legend span span{color:var(--ink);font-family:var(--mono);font-size:11.5px}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:11px;padding:9px 14px;font-weight:700;font-size:14px}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.danger{color:var(--tax)}
+.btn.sm{padding:6px 11px;font-size:13px}
+.linkbtn{border:0;background:none;color:var(--accent);font-weight:700;padding:0;font-size:13px}
+details.sec{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+details.sec>summary{list-style:none;padding:13px 16px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary small{font-weight:600;color:var(--muted);font-size:12px}
+details.sec>summary::after{content:"›";color:var(--muted);font-size:18px;transform:rotate(90deg);transition:transform .15s}
+details.sec[open]>summary::after{transform:rotate(-90deg)}
+details.sec .body{padding:4px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.f{display:flex;flex-direction:column;gap:3px;min-width:0}
+.f .fl{font-size:12.5px;font-weight:700;display:flex;gap:6px;align-items:center}
+.f .fe{font-size:11.5px;color:var(--muted)}
+.f .help{font-size:12px;color:var(--muted);background:var(--surface-2);border-radius:8px;padding:6px 8px}
+.info{border:0;background:var(--surface-2);color:var(--muted);width:18px;height:18px;border-radius:50%;font-size:11px;font-weight:800;line-height:1;padding:0;flex:none}
+.inp{display:flex;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.inp:focus-within{border-color:var(--accent)}
+.inp input{flex:1;min-width:0;width:0;border:0;background:none;padding:9px 4px 9px 10px;font-family:var(--mono);font-size:16px;outline:none;text-align:right}
+.inp .u{padding:0 9px 0 4px;color:var(--muted);font-size:12px}
+.inp .pm{border:0;background:none;color:var(--muted);padding:0 2px 0 8px;font-size:13px;font-weight:700}
+.inp small{padding-left:9px;color:var(--muted);font-size:11px;font-weight:700}
+select,textarea,.txt{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:16px;outline:none}
+textarea{resize:vertical;min-height:64px}
+.chartbox{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.chartbox svg{display:block}
+.readout{font-size:12.5px;min-height:19px;color:var(--muted)}
+.readout b{color:var(--ink)}
+table.t{width:100%;border-collapse:collapse;font-size:13px}
+table.t th{font-size:11px;color:var(--muted);text-align:right;font-weight:700;padding:6px 4px;border-bottom:1px solid var(--line);white-space:nowrap}
+table.t td{padding:8px 4px;text-align:right;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:12.5px;white-space:nowrap}
+table.t th:first-child,table.t td:first-child{text-align:left;font-family:var(--body);font-weight:700}
+table.t tr[data-act]{cursor:pointer}
+.finding{display:flex;gap:10px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--line)}
+.finding:last-child{border-bottom:0;padding-bottom:0}.finding:first-child{padding-top:0}
+.dot{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none;background:var(--warn)}
+.dot.err{background:var(--tax)}.dot.info{background:var(--muted)}
+nav.tabs{flex:none;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.tabs .wrap{display:grid;grid-template-columns:repeat(5,1fr);padding-inline:6px}
+nav.tabs button{border:0;background:none;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:700;color:var(--muted);position:relative}
+nav.tabs button.on{color:var(--accent)}
+nav.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav.tabs .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--warn);color:#fff;font-size:10px;border-radius:999px;min-width:16px;height:16px;line-height:16px;padding:0 4px}
+.overlay{position:fixed;inset:0;background:rgba(8,12,14,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+@media (min-width:560px){.overlay{align-items:center}}
+.sheet{background:var(--surface);border-radius:18px;padding:18px;width:100%;max-width:440px;max-height:88dvh;overflow:auto;display:flex;flex-direction:column;gap:12px}
+.sheet h3{margin:0;font-size:17px}
+.sheet .actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
+.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.mgrid button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:10px 0;font-weight:700;font-size:13px;position:relative}
+.mgrid button.has::after{content:"";position:absolute;bottom:5px;left:50%;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--net)}
+.mgrid button.cur{border-color:var(--accent);color:var(--accent)}
+#lock{position:fixed;inset:0;background:var(--bg);z-index:80;display:flex;align-items:center;justify-content:center;padding:24px}
+#lock form{width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px;text-align:center}
+#lock .big{font-size:40px}
+#toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-size:13px;font-weight:700;z-index:90;max-width:90vw;text-align:center}
+.seg{display:inline-flex;background:var(--surface-2);border-radius:10px;padding:3px}
+.seg button{border:0;background:none;padding:6px 14px;border-radius:8px;font-weight:700;font-size:13px;color:var(--muted)}
+.seg button.on{background:var(--surface);color:var(--ink)}
+.zone{display:flex;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:10px;font-size:13px}
+.zone.on{background:var(--accent-soft)}
+.btn.primary.danger{background:var(--tax);border-color:var(--tax);color:#fff}
+.btn:disabled{opacity:.5}
+</style>
+</head>
+<body>
+<div id="lock" hidden><form autocomplete="off">
+  <div class="big">🔒</div><h2>Nómina</h2><div class="muted small">Datos cifrados. Introduce tu contraseña.</div>
+  <input class="txt" id="lockpass" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Contraseña">
+  <button class="btn primary">Desbloquear</button><div class="small" id="lockmsg" style="color:var(--tax);min-height:18px"></div>
+  <button type="button" class="linkbtn" id="lockreset">He olvidado la contraseña</button></form></div>
+<div id="app">
+  <header class="top"><div class="wrap">
+    <div class="brand">Nómina<small>Lohnabrechnung</small></div>
+    <div class="monthnav"><button class="arr" data-act="prev" aria-label="Mes anterior">‹</button><button class="lbl" id="mlabel" data-act="pick"></button><button class="arr" data-act="next" aria-label="Mes siguiente">›</button></div>
+    <button class="iconbtn" id="lockbtn" data-act="lock" aria-label="Bloquear" hidden>🔒</button>
+  </div></header>
+  <main><div class="wrap" id="view"></div></main>
+  <nav class="tabs"><div class="wrap"></div></nav>
+</div>
+<div id="toast" hidden></div>
+<script>"use strict";
+/* ───────── Constantes ───────── */
+const APP = "nomina-tracker", VER = 3, LS = "nomina-tracker-v3", LS_PREV = LS + "-prev";
+const KDF_ITER = 600000, TOL = 1.0, MAX_IMPORT = 2 * 1024 * 1024;
+const MES = ["Ene","Feb","Mar","Abr","May","Jun","Jul","Ago","Sep","Oct","Nov","Dic"];
+const MES_L = ["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const EMPRESAS = [
+  {id:"orbital", name:"Orbital Critical Systems GmbH", short:"Orbital"},
+  {id:"heimann", name:"Ingenieurbüro Heimann", short:"Heimann"},
+  {id:"airbus",  name:"Airbus Defence & Space GmbH", short:"Airbus"},
+  {id:"other",   name:"Otra empresa", short:"Otra"}];
+const ASEG = [
+  {id:"aok",      name:"AOK Bayern",      short:"AOK",      tipo:"gkv"},
+  {id:"tk",       name:"TK (GKV)",        short:"TK",       tipo:"gkv"},
+  {id:"tk_freiw", name:"TK (freiwillig)", short:"TK freiw.",tipo:"gkv_freiw"},
+  {id:"universa", name:"Universa (PKV)",  short:"Universa", tipo:"pkv"},
+  {id:"other",    name:"Otra",            short:"Otra",     tipo:"gkv"}];
+const TIPO_TXT = {gkv:"GKV obligatoria", gkv_freiw:"GKV freiwillig", pkv:"PKV privada"};
+/* El mes se guarda 0-11; aquí se compara como AAAAMM con mes 1-12 (el original mezclaba ambos). */
+const ym = (y, m) => y * 100 + m + 1;
+const autoEmpresa = (y, m) => { const d = ym(y, m);
+  if (d >= 202212 && d <= 202410) return "orbital";
+  if (d >= 202501 && d <= 202512) return "heimann";
+  if (d >= 202601 && d <= 202612) return "airbus";
+  return "other"; };
+const autoAseg = (y, m) => { const d = ym(y, m);
+  if (d <= 202406) return "aok";
+  if (d <= 202601) return "tk";
+  if (d <= 202605) return "tk_freiw";
+  return "universa"; };
+
+const F_COMP = [
+  ["grundentgelt","Grundentgelt","Salario base","Sueldo fijo mensual según tu banda ERA."],
+  ["leistungsentgelt","Fixer Leistungsentgelt","Prima fija de rendimiento","Complemento fijo de convenio (9 % del Grundentgelt en IG Metall)."],
+  ["anp_lst","Anp. Lst. Komponente","Ajuste de rendimiento","Ajuste sobre el complemento de rendimiento."],
+  ["grundverdienst","Grundverdienst","Retribución base total","Suma de salario base y complementos fijos."],
+  ["sonderzahlung","Sonderzahlung","Pago extraordinario","Pagas únicas: Urlaubsgeld, Weihnachtsgeld, T-ZUG, bonus, atrasos."]];
+const F_BRUTTO = [
+  ["steuer_brutto","Steuer-Brutto","Base fiscal","Importe sobre el que se calcula el Lohnsteuer."],
+  ["sv_kv","SV-Brutto KV/PV","Base sanidad/dependencia","Tope en la Beitragsbemessungsgrenze de KV."],
+  ["sv_rv","SV-Brutto RV","Base pensiones","Base de cotización a pensiones."],
+  ["sv_av","SV-Brutto AV","Base desempleo","Base de cotización a desempleo."]];
+const F_ABZ = [
+  ["lst","Lohnsteuer","IRPF","Retención de impuesto sobre la renta.",1],
+  ["soli","Solidaritätszuschlag","Recargo de solidaridad","5,5 % del Lohnsteuer, solo por encima de la Freigrenze. Suele aparecer en meses con pago único.",1],
+  ["kv","Krankenversicherung","Seguro médico","Tu mitad de la cuota GKV.",0],
+  ["rv","Rentenversicherung","Pensión","Tu mitad (9,3 %).",1],
+  ["pv","Pflegeversicherung","Dependencia","Tu parte de la cuota de dependencia.",0],
+  ["av","Arbeitslosenvers.","Desempleo","Tu mitad (1,3 %).",1]];
+const F_FREIW = [
+  ["y137_kv","Y137 Beitrag freiw. KV","Cuota KV completa","Cuota KV total descontada en nómina y enviada a TK."],
+  ["y128_pv","Y128 Beitrag freiw. PV","Cuota PV completa","Cuota PV total descontada en nómina y enviada a TK."],
+  ["ag_zuschuss_kv","AG-Zuschuss KV (/358)","Subsidio KV empresa","Aportación de la empresa a tu KV."],
+  ["ag_zuschuss_zusatz","AG-Zuschuss Zusatzbeitrag (/3MS)","Subsidio Zusatzbeitrag","Aportación de la empresa al Zusatzbeitrag."],
+  ["ag_zuschuss_pv","AG-Zuschuss PV (/3Q8)","Subsidio PV empresa","Aportación de la empresa a tu PV."]];
+const F_PKV = [
+  ["pkv_prima","Prima PKV (mensual)","Lo que pagas a la aseguradora","Prima total que pagas tú directamente a Universa (KV + PV). No pasa por la nómina."],
+  ["ag_zuschuss_kv","AG-Zuschuss KV (/358)","Subsidio KV base","Aportación base de la empresa."],
+  ["ag_zuschuss_zusatz","AG-Zuschuss Zusatzbeitrag (/3MS)","Subsidio Zusatzbeitrag","Aportación al Zusatzbeitrag."],
+  ["ag_zuschuss_pv","AG-Zuschuss PV (/3Q8)","Subsidio PV base","Aportación base de la empresa a PV."],
+  ["ag_zuschuss_kv_privat","/359 AG-Zusch. KV privat","Subsidio KV privado","Subsidio de la empresa a tu KV privada (máx. la mitad de la prima)."],
+  ["ag_zuschuss_pv_privat","/3Q9 AG-Zusch. PV privat","Subsidio PV privado","Subsidio de la empresa a tu PV privada."]];
+const F_NA = [
+  ["wellpass","Wellpass","Gimnasio/bienestar",""],
+  ["vwl","VWL","Ahorro capitalización",""],
+  ["sonstige_na","Sonstige Netto-Abzüge","Otros descuentos sobre el neto","Usa negativo si es un abono."]];
+const F_NETO = [
+  ["gesetzl_netto","Gesetzl. Netto","Neto legal","Bruto menos impuestos y seguridad social."],
+  ["auszahlungsbetrag","Auszahlungsbetrag","Importe transferido","Lo que llega a tu cuenta."]];
+const AG_KEYS = ["ag_zuschuss_kv","ag_zuschuss_zusatz","ag_zuschuss_pv","ag_zuschuss_kv_privat","ag_zuschuss_pv_privat"];
+const NUM_KEYS = [...F_COMP.map(f=>f[0]),"gesamtbrutto","steuerfrei",
+  ...F_BRUTTO.flatMap(f=>[f[0]+"_ez",f[0]+"_lfd"]), ...F_ABZ.flatMap(f=>[f[0]+"_ez",f[0]+"_lfd"]),
+  "y137_kv","y128_pv",...AG_KEYS,"pkv_prima",...F_NA.map(f=>f[0]),...F_NETO.map(f=>f[0])];
+const NUM_SET = new Set(NUM_KEYS);
+const LFD_COPY = ["grundentgelt","leistungsentgelt","anp_lst","grundverdienst",
+  ...F_BRUTTO.map(f=>f[0]+"_lfd"), ...F_ABZ.map(f=>f[0]+"_lfd"),
+  "y137_kv","y128_pv",...AG_KEYS,"pkv_prima","wellpass","vwl"];
+/* § 32a EStG, tarifa básica: [exento hasta, fin zona 1, fin zona 2, fin 42 %] y Freigrenze del Soli (cuota anual). */
+const TARIF = {2022:[10347,14926,58596,277825],2023:[10908,15999,62809,277825],2024:[11784,17005,66760,277825],
+               2025:[12096,17443,68480,277825],2026:[12348,17799,69878,277825]};
+const SOLI_FG = {2022:16956,2023:17543,2024:18130,2025:19950,2026:20350};
+
+/* ───────── Utilidades ───────── */
+const $ = (s, r=document) => r.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const round2 = x => Math.round((x + Number.EPSILON) * 100) / 100;
+/* Acepta "1234,56", "1234.56" y "1.234,56". Devuelve número o null si no es válido. */
+function parseNum(v){
+  let s = String(v ?? "").trim().replace(/\s|€/g, "");
+  if (s === "") return 0;
+  if (s.includes(",") && s.includes(".")) s = s.lastIndexOf(",") > s.lastIndexOf(".") ? s.replace(/\./g,"").replace(",",".") : s.replace(/,/g,"");
+  else s = s.replace(",", ".");
+  return /^-?\d{0,9}(\.\d{0,4})?$/.test(s) && /\d/.test(s) ? Number(s) : null;
+}
+const n = v => parseNum(v) ?? 0;
+const eur = (v, d=2) => Number(v).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d}) + " €";
+const eur0 = v => eur(v, 0);
+const pct = v => Number(v).toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}) + " %";
+const kfmt = v => Math.abs(v) >= 1000 ? (v/1000).toLocaleString("de-DE",{maximumFractionDigits:1}) + "k" : String(Math.round(v));
+const key = (y, m) => y + "-" + m;
+const tipoOf = e => (ASEG.find(a => a.id === e.aseguradora) || ASEG[1]).tipo;
+const median = a => { if (!a.length) return 0; const s=[...a].sort((x,y)=>x-y), h=s.length>>1; return s.length%2 ? s[h] : (s[h-1]+s[h])/2; };
+function emptyEntry(y, m){ const e = {}; NUM_KEYS.forEach(k => e[k] = ""); e.notas = ""; e.empresa = autoEmpresa(y,m); e.aseguradora = autoAseg(y,m); return e; }
+
+/* ───────── Estado ───────── */
+const S = {months:{}, settings:{autolock:2, lastExport:0, skip:[]}};
+const validKey = k => { const m = /^(\d{4})-(\d{1,2})$/.exec(String(k)); return !!m && +m[1] >= 2000 && +m[1] <= 2100 && +m[2] <= 11; };
+const cleanSkip = a => Array.isArray(a) ? [...new Set(a.filter(validKey).map(String))].slice(0, 600) : [];
+const now = new Date();
+const ui = {tab:"mes", y:now.getFullYear(), m:now.getMonth(), evo:"mensual", evoYear:0, year:now.getFullYear(), open:new Set(), help:new Set()};
+let K = null;            /* {key:CryptoKey, salt:b64, iter} mientras está desbloqueada */
+let lockedRec = null;    /* registro cifrado pendiente de desbloquear */
+let hiddenAt = 0, saveTimer = 0, saveChain = Promise.resolve(), saveFailed = false;
+
+const sorted = () => Object.keys(S.months).map(k => { const [y,m] = k.split("-").map(Number); return {k, y, m, e:S.months[k]}; })
+  .sort((a,b) => a.y - b.y || a.m - b.m);
+
+/* ───────── Cálculo ───────── */
+function calc(e, primaFallback){
+  const t = tipoOf(e), s2 = p => n(e[p+"_ez"]) + n(e[p+"_lfd"]);
+  const lst = s2("lst"), soli = s2("soli"), rv = s2("rv"), av = s2("av");
+  const brutto = n(e.gesamtbrutto), netto = n(e.gesetzl_netto), frei = n(e.steuerfrei);
+  const ag = AG_KEYS.reduce((a,k) => a + n(e[k]), 0);
+  const na = n(e.wellpass) + n(e.vwl) + n(e.sonstige_na);
+  let enNomina = 0, fuera = 0, salud = 0, gkvSS = 0, primaEstimada = false;
+  if (t === "gkv") { gkvSS = s2("kv") + s2("pv"); salud = gkvSS; }
+  else if (t === "gkv_freiw") { enNomina = n(e.y137_kv) + n(e.y128_pv); salud = enNomina - ag; }
+  else { fuera = n(e.pkv_prima); if (!fuera && primaFallback) { fuera = primaFallback; primaEstimada = true; } salud = fuera ? Math.max(0, fuera - ag) : 0; }
+  const auszCalc = netto + ag - enNomina - na;
+  const auszIn = String(e.auszahlungsbetrag ?? "").trim() !== "";
+  const ausz = auszIn ? n(e.auszahlungsbetrag) : auszCalc;
+  const disp = ausz - fuera;                                   /* lo que realmente te queda */
+  const tax = lst + soli, soc = rv + av;
+  return {t, brutto, netto, frei, lst, soli, tax, rv, av, soc, salud, ag, na, ausz, auszCalc, auszIn, disp, fuera, enNomina, primaEstimada,
+    stBrutto: s2("steuer_brutto"),
+    cuadreNeto: round2(brutto - tax - soc - gkvSS - netto),
+    cuadreAusz: auszIn ? round2(auszCalc - ausz) : 0,
+    quote: brutto > 0 ? disp / brutto * 100 : 0};
+}
+/* Lista con cálculo; la prima PKV que falta se estima con la última conocida. */
+function rows(){
+  let lastPrima = 0;
+  return sorted().map(r => { const c = calc(r.e, lastPrima); if (c.t === "pkv" && n(r.e.pkv_prima)) lastPrima = n(r.e.pkv_prima);
+    return {...r, c, label: MES[r.m] + " " + String(r.y).slice(2)}; });
+}
+function yearAgg(list){
+  const a = {brutto:0, netto:0, disp:0, ausz:0, tax:0, lst:0, soli:0, rv:0, av:0, salud:0, sond:0, stBrutto:0, n:list.length};
+  list.forEach(r => { ["brutto","netto","disp","ausz","tax","lst","soli","rv","av","salud","stBrutto"].forEach(k => a[k] += r.c[k]); a.sond += n(r.e.sonderzahlung); });
+  a.quote = a.brutto > 0 ? a.disp / a.brutto * 100 : 0;
+  a.carga = a.brutto > 0 ? (a.tax + a.rv + a.av + a.salud) / a.brutto * 100 : 0;
+  return a;
+}
+
+/* ───────── Revisión de datos ───────── */
+function findings(){
+  const R = rows(), out = [], byKey = new Map(R.map(r => [r.k, r]));
+  const name = r => MES_L[r.m] + " " + r.y, add = (r, sev, title, text, extra) => out.push({k:r.k, y:r.y, m:r.m, sev, title: name(r) + " · " + title, text, ...extra});
+  if (R.length) {
+    let y = R[0].y, m = R[0].m; const last = R[R.length-1], miss = [], missK = [];
+    while (y < last.y || (y === last.y && m < last.m)) { if (!byKey.has(key(y,m)) && !S.settings.skip.includes(key(y,m))) { miss.push(MES[m] + " " + y); missK.push(key(y,m)); } if (++m > 11) { m = 0; y++; } }
+    if (miss.length) out.push({sev:"warn", title:"Faltan " + miss.length + " mes(es) en medio del histórico", fix:"skip", keys:missK, text: miss.join(", ") + ". Si no hubo nómina (paro, excedencia…), márcalos y dejan de contar como pendientes."});
+  }
+  const empFix = [];
+  R.forEach((r, i) => { const e = r.e, c = r.c, prev = i ? R[i-1] : null;
+    if (e.empresa !== autoEmpresa(r.y, r.m) && autoEmpresa(r.y, r.m) !== "other") empFix.push(r);
+    if (c.brutto > 0 && Math.abs(c.stBrutto + c.frei - c.brutto) > TOL)
+      add(r, c.stBrutto + c.frei > c.brutto ? "err" : "info", "Bruto total ≠ base fiscal",
+        "Gesamtbrutto " + eur(c.brutto) + " frente a Steuer-Brutto (lfd.+EZ) " + eur(c.stBrutto) + ". Diferencia " + eur(c.brutto - c.stBrutto) + (c.stBrutto > c.brutto ? ": la base fiscal no puede superar al bruto; revisa los campos EZ." : ": correcto solo si hubo un pago exento (apúntalo en «Steuerfreie Bezüge») o que tributa en otro año."));
+    if (c.netto > 0 && Math.abs(c.cuadreNeto) > TOL)
+      add(r, Math.abs(c.cuadreNeto) > 100 ? "err" : "warn", "El neto no cuadra", "Bruto − impuestos − seguridad social da " + eur(c.netto + c.cuadreNeto) + ", pero el neto apuntado es " + eur(c.netto) + " (diferencia " + eur(c.cuadreNeto) + ")." + (n(e.sonstige_na) && Math.abs(c.cuadreNeto - n(e.sonstige_na)) <= TOL ? " Coincide con «Sonstige Netto-Abzüge»: si es Solidaritätszuschlag, muévelo a su campo nuevo en Deducciones."
+          : n(e.wellpass) && Math.abs(c.cuadreNeto - n(e.wellpass)) <= TOL ? " Coincide con Wellpass: el neto legal apuntado ya lo lleva descontado."
+          : c.soli === 0 && c.cuadreNeto > 0 && c.cuadreNeto <= 0.06 * c.lst ? " Puede ser el Solidaritätszuschlag, que ahora tiene campo propio en Deducciones." : ""));
+    if (c.auszIn && Math.abs(c.cuadreAusz) > TOL)
+      add(r, Math.abs(c.cuadreAusz) > 100 ? "err" : "warn", "La transferencia no cuadra", "Neto + subsidios − cuotas en nómina − descuentos da " + eur(c.auszCalc) + ", pero el importe transferido es " + eur(c.ausz) + " (diferencia " + eur(c.cuadreAusz) + ").");
+    if (n(e.steuer_brutto_lfd) > 0 && n(e.steuer_brutto_ez) > n(e.steuer_brutto_lfd) && Math.abs(n(e.steuer_brutto_ez) - n(e.grundverdienst)) < TOL)
+      add(r, "warn", "lfd. y EZ parecen intercambiados", "El Steuer-Brutto EZ (" + eur(n(e.steuer_brutto_ez)) + ") coincide con tu Grundverdienst; lo ordinario debería ir en lfd.");
+    if (c.t === "pkv" && !n(e.pkv_prima)) add(r, "warn", "Falta la prima PKV", c.primaEstimada ? "Se usa la última conocida (" + eur(c.fuera) + ") para calcular el neto disponible." : "Sin la prima no se puede calcular lo que te queda tras el seguro.");
+    if (c.t === "pkv" && n(e.pkv_prima) && c.ag > n(e.pkv_prima) / 2 + TOL)
+      add(r, "warn", "Subsidio mayor que media prima", "El AG-Zuschuss (" + eur(c.ag) + ") supera la mitad de la prima apuntada (" + eur(n(e.pkv_prima)) + "). La empresa paga como máximo el 50 %: ¿la prima apuntada es solo tu parte?");
+    if (c.t === "gkv_freiw" && (Math.abs(n(e.sonstige_na) - n(e.y128_pv)) < 0.02 || Math.abs(n(e.sonstige_na) - c.enNomina) < 0.02) && n(e.sonstige_na) > 0)
+      add(r, "warn", "Cuota del seguro contada dos veces", "«Sonstige Netto-Abzüge» (" + eur(n(e.sonstige_na)) + ") repite el importe de Y137/Y128, que ya se restan por su lado.");
+    if (prev && n(e.lst_ez) && ["lst_ez","rv_ez","av_ez"].every(k => n(e[k]) && e[k] === prev.e[k]))
+      add(r, "warn", "Pagos únicos idénticos al mes anterior", "Lohnsteuer, RV y AV de EZ son iguales a los de " + name(prev) + "; puede ser un copiado accidental.");
+  });
+  if (empFix.length) out.push({sev:"warn", title:"Empresa distinta de tu cronología en " + empFix.length + " mes(es)", fix:"empresa",
+    text: empFix.map(r => MES[r.m] + " " + r.y + " (" + (EMPRESAS.find(x=>x.id===r.e.empresa)?.short || "—") + " → " + EMPRESAS.find(x=>x.id===autoEmpresa(r.y,r.m)).short + ")").join(", ") + ". Solo cambia la etiqueta de empresa; las cifras no se tocan."});
+  const o = {err:0, warn:1, info:2};
+  return out.sort((a,b) => o[a.sev] - o[b.sev] || (a.y||0) - (b.y||0) || (a.m||0) - (b.m||0));
+}
+
+/* ───────── Cifrado y guardado ───────── */
+const te = new TextEncoder(), td = new TextDecoder(), subtle = globalThis.crypto && crypto.subtle;
+const b64 = buf => { const u = new Uint8Array(buf); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
+const ub64 = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
+async function deriveKey(pass, salt, iter){
+  const km = await subtle.importKey("raw", te.encode(pass.normalize("NFKC")), "PBKDF2", false, ["deriveKey"]);
+  return subtle.deriveKey({name:"PBKDF2", salt, iterations:iter, hash:"SHA-256"}, km, {name:"AES-GCM", length:256}, false, ["encrypt","decrypt"]);
+}
+async function encrypt(obj){
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await subtle.encrypt({name:"AES-GCM", iv}, K.key, te.encode(JSON.stringify(obj)));
+  return {app:APP, v:VER, enc:true, kdf:{alg:"PBKDF2-SHA256", iter:K.iter, salt:K.salt}, iv:b64(iv), ct:b64(ct)};
+}
+async function decrypt(rec, pass){
+  if (!rec || !rec.kdf || typeof rec.ct !== "string" || !(rec.kdf.iter >= 100000 && rec.kdf.iter <= 5000000)) throw new Error("formato");
+  const k = await deriveKey(pass, ub64(rec.kdf.salt), rec.kdf.iter);
+  const pt = await subtle.decrypt({name:"AES-GCM", iv:ub64(rec.iv)}, k, ub64(rec.ct));   /* lanza si la contraseña es incorrecta o el archivo fue alterado */
+  return {data: JSON.parse(td.decode(pt)), key:{key:k, salt:rec.kdf.salt, iter:rec.kdf.iter}};
+}
+async function persist(){
+  const data = {months:S.months, settings:S.settings};
+  const rec = K ? await encrypt(data) : {app:APP, v:VER, enc:false, data};
+  localStorage.setItem(LS, JSON.stringify(rec));
+}
+function save(immediate){
+  clearTimeout(saveTimer);
+  if (!immediate) { saveTimer = setTimeout(() => save(true), 300); return saveChain; }
+  saveChain = saveChain.then(persist).then(() => { saveFailed = false; }, err => { saveFailed = true; toast("⚠ No se pudo guardar: " + (err && err.name || "error")); });
+  return saveChain;
+}
+
+/* Valida y limpia datos importados: solo claves y tipos conocidos. */
+function sanitize(raw){
+  const src = raw && typeof raw === "object" && !Array.isArray(raw) ? (raw.months && typeof raw.months === "object" ? raw.months : raw) : null;
+  if (!src) throw new Error("El archivo no contiene nóminas.");
+  const months = {}; let dropped = 0;
+  for (const k of Object.keys(src)) {
+    const mt = /^(\d{4})-(\d{1,2})$/.exec(k), d = src[k];
+    if (!mt || !d || typeof d !== "object" || Array.isArray(d)) { if (!["app","v","exported","settings"].includes(k)) dropped++; continue; }
+    const y = +mt[1], m = +mt[2];
+    if (y < 2000 || y > 2100 || m > 11) { dropped++; continue; }
+    const e = emptyEntry(y, m);
+    for (const f of NUM_KEYS) { if (!Object.prototype.hasOwnProperty.call(d, f) || d[f] === "" || d[f] == null) continue;
+      const v = typeof d[f] === "number" || typeof d[f] === "string" ? parseNum(d[f]) : null; if (v === null || !Number.isFinite(v)) { dropped++; continue; } e[f] = String(v); }
+    if (typeof d.notas === "string") e.notas = d.notas.slice(0, 1000);
+    if (EMPRESAS.some(x => x.id === d.empresa)) e.empresa = d.empresa;
+    if (ASEG.some(x => x.id === d.aseguradora)) e.aseguradora = d.aseguradora;
+    months[key(y, m)] = e;
+  }
+  if (!Object.keys(months).length) throw new Error("El archivo no contiene nóminas válidas.");
+  return {months, dropped};
+}
+function loadData(data){
+  let months = {}; try { months = sanitize(data.months || {}).months; } catch (_) {}
+  S.months = months;
+  const st = data.settings || {};
+  S.settings = {autolock: [0,1,2,5,15].includes(st.autolock) ? st.autolock : 2, lastExport: Number(st.lastExport) || 0, skip: cleanSkip(st.skip).filter(k => !months[k])};
+}
+
+/* ───────── Interfaz: piezas ───────── */
+function toast(msg){ const t = $("#toast"); t.textContent = msg; t.hidden = false; clearTimeout(toast.t); toast.t = setTimeout(() => t.hidden = true, 3200); }
+/* Diálogo genérico. fields: [{name,label,type,placeholder,value,options}] → resuelve con valores o null. */
+function ask({title, html="", fields=[], ok="Aceptar", cancel="Cancelar", danger=false, extra=""}){
+  return new Promise(res => {
+    const o = document.createElement("div"); o.className = "overlay";
+    o.innerHTML = `<form class="sheet" autocomplete="off"><h3>${esc(title)}</h3>${html ? `<div class="small muted">${html}</div>` : ""}
+      ${fields.map(f => f.type === "select"
+        ? `<label class="f"><span class="fl">${esc(f.label)}</span><select name="${f.name}">${f.options.map(([v,l]) => `<option value="${esc(v)}"${v == f.value ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></label>`
+        : `<label class="f"><span class="fl">${esc(f.label)}</span><input class="txt" name="${f.name}" type="${f.type || "text"}" placeholder="${esc(f.placeholder || "")}" value="${esc(f.value || "")}" ${f.type === "password" ? 'autocomplete="' + (f.ac || "current-password") + '"' : ""} autocapitalize="off" autocorrect="off" spellcheck="false"></label>`).join("")}
+      ${extra}<div class="actions">${cancel ? `<button type="button" class="btn" data-x>${esc(cancel)}</button>` : ""}<button class="btn primary${danger ? " danger" : ""}">${esc(ok)}</button></div></form>`;
+    const done = v => { o.remove(); res(v); };
+    o.addEventListener("click", ev => { if (ev.target === o || ev.target.closest("[data-x]")) done(null); const c = ev.target.closest("[data-choice]"); if (c) done({choice:c.dataset.choice}); });
+    o.firstChild.addEventListener("submit", ev => { ev.preventDefault(); done(Object.fromEntries(new FormData(ev.target))); });
+    document.body.appendChild(o); const first = o.querySelector("input,select"); if (first) first.focus();
+  });
+}
+const field = (k, de, es, desc, e, opt={}) => `<div class="f">${opt.tag ? "" : `<span class="fl">${esc(de)}${desc ? `<button type="button" class="info" data-act="help" data-k="${k}" aria-label="Qué es">i</button>` : ""}</span>
+  ${es ? `<span class="fe">${esc(es)}</span>` : ""}${ui.help.has(k) && desc ? `<span class="help">${esc(desc)}</span>` : ""}`}
+  <div class="inp">${opt.tag ? `<small>${opt.tag}</small>` : ""}<button type="button" class="pm" data-act="pm" data-k="${k}" aria-label="Cambiar signo" tabindex="-1">±</button><input inputmode="decimal" enterkeyhint="next" autocomplete="off" data-f="${k}" value="${esc(String(e[k] ?? "").replace(".", ","))}" placeholder="0,00" aria-label="${esc(de + (opt.tag ? " " + opt.tag : ""))}"><span class="u">€</span></div></div>`;
+const pairRow = (p, de, es, desc, e) => `<div class="f"><span class="fl">${esc(de)}<button type="button" class="info" data-act="help" data-k="${p}">i</button></span><span class="fe">${esc(es)}</span>
+  ${ui.help.has(p) ? `<span class="help">${esc(desc)}</span>` : ""}<div class="pair">${field(p+"_lfd",de,"","",e,{tag:"lfd."})}${field(p+"_ez",de,"","",e,{tag:"EZ"})}</div></div>`;
+const sec = (id, title, sub, body) => `<details class="sec" data-sec="${id}"${ui.open.has(id) ? " open" : ""}><summary><span>${title}</span><small>${sub}</small></summary><div class="body">${body}</div></details>`;
+
+/* Gráficas SVG propias (sin librerías externas). */
+function barChart({labels, series, stacked=false, height=190, unit=eur0}){
+  const N = labels.length, per = stacked ? 1 : series.length, bw = Math.max(9, Math.min(26, 300 / (N * per)));
+  const gw = bw * per + 12, L = 38, W = Math.max(320, L + N * gw + 8), H = height, B = 26, T = 16, ph = H - B - T;
+  const tot = i => stacked ? series.reduce((a,s) => a + Math.max(0, s.values[i]), 0) : Math.max(...series.map(s => s.values[i]));
+  const max = Math.max(1, ...labels.map((_, i) => tot(i))), step = niceStep(max / 4), top = Math.ceil(max / step) * step, yv = v => T + ph - Math.max(0, v) / top * ph;
+  let g = ""; for (let v = 0; v <= top + 1e-9; v += step) g += `<line x1="${L}" x2="${W}" y1="${yv(v)}" y2="${yv(v)}" stroke="var(--line)"/><text x="${L-5}" y="${yv(v)+3.5}" text-anchor="end" font-size="10" fill="var(--muted)">${kfmt(v)}</text>${W > 340 && v > 0 ? `<text x="${W-2}" y="${yv(v)-3}" text-anchor="end" font-size="10" fill="var(--muted)">${kfmt(v)}</text>` : ""}`;
+  const every = Math.ceil(N / Math.max(1, Math.floor((W - L) / 44)));
+  labels.forEach((lb, i) => { const x0 = L + i * gw + 6; let acc = 0;
+    const tip = lb + " · " + series.map(s => s.name + " " + unit(s.values[i])).join(" · ");
+    g += `<g data-tip="${esc(tip)}">`;
+    series.forEach((s, j) => { const v = Math.max(0, s.values[i]), h = v / top * ph;
+      if (stacked) { g += `<rect x="${x0}" y="${yv(acc + v)}" width="${bw}" height="${h}" fill="${s.color}"/>`; acc += v; }
+      else g += `<rect x="${x0 + j * bw}" y="${yv(v)}" width="${bw - 1.5}" height="${h}" rx="2" fill="${s.color}"/>`; });
+    g += `<rect x="${x0 - 6}" y="${T}" width="${gw}" height="${ph + B}" fill="transparent"/>`;
+    if (i % every === 0) g += `<text x="${x0 + bw * per / 2}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--muted)">${esc(lb)}</text>`;
+    g += "</g>"; });
+  return chartWrap(W, H, g, series);
+}
+function lineChart({labels, series, height=170, unit=pct}){
+  const N = labels.length, L = 38, gw = Math.max(18, Math.min(60, 300 / Math.max(1, N))), W = Math.max(320, L + N * gw + 8), H = height, B = 26, T = 10, ph = H - B - T;
+  const all = series.flatMap(s => s.values), lo = Math.floor((Math.min(...all) - 2) / 5) * 5, hi = Math.ceil((Math.max(...all) + 2) / 5) * 5, yv = v => T + ph - (v - lo) / Math.max(1, hi - lo) * ph, xv = i => L + i * gw + gw / 2;
+  let g = ""; for (let v = lo; v <= hi; v += Math.max(5, Math.round((hi - lo) / 20) * 5)) g += `<line x1="${L}" x2="${W}" y1="${yv(v)}" y2="${yv(v)}" stroke="var(--line)"/><text x="${L-5}" y="${yv(v)+3.5}" text-anchor="end" font-size="10" fill="var(--muted)">${v}</text>`;
+  series.forEach(s => { g += `<polyline fill="none" stroke="${s.color}" stroke-width="2" stroke-linejoin="round" points="${s.values.map((v,i) => xv(i) + "," + yv(v)).join(" ")}"/>`;
+    if (N <= 14) s.values.forEach((v,i) => g += `<circle cx="${xv(i)}" cy="${yv(v)}" r="3" fill="${s.color}"/>`); });
+  const every = Math.ceil(N / Math.max(1, Math.floor((W - L) / 44)));
+  labels.forEach((lb, i) => { g += `<g data-tip="${esc(lb + " · " + series.map(s => s.name + " " + unit(s.values[i])).join(" · "))}"><rect x="${xv(i) - gw/2}" y="${T}" width="${gw}" height="${ph + B}" fill="transparent"/>${i % every === 0 ? `<text x="${xv(i)}" y="${H - 8}" text-anchor="middle" font-size="10" fill="var(--muted)">${esc(lb)}</text>` : ""}</g>`; });
+  return chartWrap(W, H, g, series);
+}
+const niceStep = r => { const p = Math.pow(10, Math.floor(Math.log10(Math.max(r, 1e-9)))), f = r / p; return (f <= 1 ? 1 : f <= 2 ? 2 : f <= 5 ? 5 : 10) * p; };
+const chartWrap = (W, H, g, series) => `<div class="chartbox" data-chart><svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img">${g}</svg></div><div class="readout">Toca una barra para ver el detalle</div>
+  <div class="legend">${series.map(s => `<span><b style="background:${s.color}"></b>${esc(s.name)}</span>`).join("")}</div>`;
+
+/* ───────── Pestañas ───────── */
+function summaryHTML(e, c){
+  const parts = [["Neto disponible", Math.max(0,c.disp), "var(--net)"], ["Impuestos", c.tax, "var(--tax)"], ["Pensión + desempleo", c.soc, "var(--soc)"], ["Salud + dependencia", Math.max(0,c.salud), "var(--health)"]];
+  const tot = parts.reduce((a,p) => a + Math.max(0,p[1]), 0) || 1, emp = EMPRESAS.find(x => x.id === e.empresa), as = ASEG.find(x => x.id === e.aseguradora);
+  const ok = Math.abs(c.cuadreNeto) <= TOL && Math.abs(c.cuadreAusz) <= TOL;
+  return `<div class="hero stack"><div class="row spread"><span class="label">Neto disponible</span><span class="chips"><span class="tag">${esc(emp ? emp.short : "—")}</span><span class="tag">${esc(as ? as.short : "—")}</span></span></div>
+    <div class="big">${eur(c.disp)}</div>
+    <div class="small muted">${c.t === "pkv" ? "Transferido " + eur(c.ausz) + " − prima PKV " + eur(c.fuera) + (c.primaEstimada ? " (estimada)" : "") : "Lo que llega a tu cuenta"} · ${pct(c.quote)} del bruto</div></div>
+    <div class="split">${parts.map(p => `<i style="width:${Math.max(0,p[1]) / tot * 100}%;background:${p[2]}"></i>`).join("")}</div>
+    <div class="legend">${parts.map(p => `<span><b style="background:${p[2]}"></b>${p[0]} <span>${eur0(p[1])}</span></span>`).join("")}</div>
+    <div class="kpis"><div><span class="k">Bruto</span><span class="v">${eur(c.brutto)}</span></div><div><span class="k">Neto legal</span><span class="v">${eur(c.netto)}</span></div><div><span class="k">Transferido</span><span class="v">${eur(c.ausz)}</span></div>
+      <div><span class="k">Lohnsteuer${c.soli ? " + Soli" : ""}</span><span class="v">${eur(c.tax)}</span></div><div><span class="k">RV + AV</span><span class="v">${eur(c.soc)}</span></div><div><span class="k">${c.t === "gkv" ? "KV + PV" : "Seguro (tu coste)"}</span><span class="v">${eur(c.salud)}</span></div></div>
+    ${c.brutto || c.netto ? `<div class="banner ${ok ? "ok" : "warn"}"><span>${ok ? "✓ La nómina cuadra: bruto, deducciones, neto y transferencia son coherentes." : "⚠ No cuadra" + (Math.abs(c.cuadreNeto) > TOL ? " · neto: " + eur(c.cuadreNeto) : "") + (Math.abs(c.cuadreAusz) > TOL ? " · transferencia: " + eur(c.cuadreAusz) : "")}</span>${ok ? "" : `<button class="linkbtn" data-act="tab" data-tab="rev">Ver revisión</button>`}</div>` : ""}`;
+}
+function tabMes(){
+  const k = key(ui.y, ui.m), e = S.months[k];
+  if (!e) { const prev = sorted().filter(r => r.y < ui.y || (r.y === ui.y && r.m < ui.m)).pop();
+    return `<div class="card stack" style="text-align:center;padding:28px 16px"><h2>${MES_L[ui.m]} ${ui.y}</h2><div class="muted">${S.settings.skip.includes(k) ? "Marcado como mes sin nómina (paro, excedencia…)." : "No hay nómina apuntada este mes."}</div>
+      <div class="row" style="justify-content:center"><button class="btn primary" data-act="new">Añadir nómina</button><button class="btn" data-act="skip-month">${S.settings.skip.includes(k) ? "Quitar la marca" : "Mes sin nómina"}</button>${prev ? `<button class="btn" data-act="new-copy">Copiar lo fijo de ${MES[prev.m]} ${prev.y}</button>` : ""}</div></div>
+      ${Object.keys(S.months).length ? "" : `<div class="banner"><span>¿Vienes de la versión anterior? Importa tu copia <b>nomina_backup_….json</b>.</span><button class="linkbtn" data-act="import">Importar</button></div>`}`; }
+  const c = rows().find(r => r.k === k).c, t = c.t, abz = F_ABZ.filter(f => t === "gkv" || f[4]);
+  return `<div class="stack" id="sum">${summaryHTML(e, c)}</div>
+    ${sec("ctx","Empresa y seguro", esc(TIPO_TXT[t]), `<div class="fgrid"><label class="f"><span class="fl">Empresa</span><select data-s="empresa">${EMPRESAS.map(x => `<option value="${x.id}"${x.id === e.empresa ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>
+      <label class="f"><span class="fl">Aseguradora</span><select data-s="aseguradora">${ASEG.map(x => `<option value="${x.id}"${x.id === e.aseguradora ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label></div>`)}
+    ${sec("comp","Componentes salariales","Entgeltbestandteile", `<div class="fgrid">${F_COMP.map(f => field(f[0],f[1],f[2],f[3],e)).join("")}</div>`)}
+    ${sec("brutto","Bases brutas","Bruttoentgelte", `<div class="fgrid">${field("gesamtbrutto","Gesamtbrutto","Bruto total","Suma de todo lo devengado en el mes.",e)}${field("steuerfrei","Steuerfreie Bezüge","Pagos exentos","Parte del bruto que no tributa ni cotiza, como la Inflationsausgleichsprämie.",e)}</div>` + F_BRUTTO.map(f => pairRow(f[0],f[1],f[2],f[3],e)).join(""))}
+    ${sec("abz","Deducciones legales","Gesetzliche Abzüge", `<div class="small muted">lfd. = ordinario del mes · EZ = pago único</div>` + abz.map(f => pairRow(f[0],f[1],f[2],f[3],e)).join(""))}
+    ${t !== "gkv" ? sec("seg", t === "pkv" ? "Seguro privado" : "Seguro voluntario", "Beiträge & AG-Zuschuss", `<div class="fgrid">${(t === "pkv" ? F_PKV : F_FREIW).map(f => field(f[0],f[1],f[2],f[3],e)).join("")}</div>`) : ""}
+    ${sec("na","Descuentos sobre el neto","Netto-Abzüge", `<div class="fgrid">${F_NA.map(f => field(f[0],f[1],f[2],f[3],e)).join("")}</div>`)}
+    ${sec("neto","Neto y notas","", `<div class="fgrid">${F_NETO.map(f => field(f[0],f[1],f[2],f[3],e)).join("")}</div>
+      <label class="f"><span class="fl">Notas del mes</span><textarea data-s="notas" maxlength="1000" placeholder="Nachberechnung, subida salarial, cambio de banda…">${esc(e.notas)}</textarea></label>`)}
+    <button class="btn danger" data-act="del">Eliminar la nómina de ${MES_L[ui.m]} ${ui.y}</button>`;
+}
+function tabEvo(){
+  const R = rows(); if (!R.length) return emptyState();
+  const years = [...new Set(R.map(r => r.y))];
+  const head = `<div class="row spread"><div class="seg"><button data-act="evo" data-v="mensual" class="${ui.evo === "mensual" ? "on" : ""}">Mensual</button><button data-act="evo" data-v="anual" class="${ui.evo === "anual" ? "on" : ""}">Anual</button></div></div>`;
+  if (ui.evo === "anual") {
+    const A = years.map(y => ({y, a: yearAgg(R.filter(r => r.y === y))})), lb = A.map(x => String(x.y) + (x.a.n < 12 ? "*" : ""));
+    return head + `<div class="card stack"><h2>Bruto y neto disponible por año</h2>${barChart({labels:lb, series:[{name:"Bruto", color:"var(--gross)", values:A.map(x => x.a.brutto)},{name:"Neto disponible", color:"var(--net)", values:A.map(x => x.a.disp)}]})}</div>
+      <div class="card stack"><h2>A dónde va lo que no cobras</h2>${barChart({labels:lb, stacked:true, series:[{name:"Impuestos", color:"var(--tax)", values:A.map(x => x.a.tax)},{name:"Pensión", color:"var(--soc)", values:A.map(x => x.a.rv)},{name:"Desempleo", color:"var(--gross)", values:A.map(x => x.a.av)},{name:"Salud + dep.", color:"var(--health)", values:A.map(x => x.a.salud)}]})}</div>
+      <div class="card stack"><h2>Neto disponible y carga total (% del bruto)</h2>${lineChart({labels:lb, series:[{name:"Neto disponible", color:"var(--net)", values:A.map(x => x.a.quote)},{name:"Carga total", color:"var(--tax)", values:A.map(x => x.a.carga)}]})}</div>
+      <div class="small muted">* Año incompleto: ${A.filter(x => x.a.n < 12).map(x => x.y + " (" + x.a.n + "/12)").join(", ") || "ninguno"}.</div>`;
+  }
+  const L = ui.evoYear ? R.filter(r => r.y === ui.evoYear) : R, lb = L.map(r => r.label);
+  return head + `<div class="chips"><button class="chip ${ui.evoYear ? "" : "on"}" data-act="evoy" data-v="0">Todo</button>${years.map(y => `<button class="chip ${ui.evoYear === y ? "on" : ""}" data-act="evoy" data-v="${y}">${y}</button>`).join("")}</div>
+    <div class="card stack"><h2>Bruto y neto disponible</h2>${barChart({labels:lb, series:[{name:"Bruto", color:"var(--gross)", values:L.map(r => r.c.brutto)},{name:"Neto disponible", color:"var(--net)", values:L.map(r => r.c.disp)}]})}</div>
+    <div class="card stack"><h2>Deducciones</h2>${barChart({labels:lb, stacked:true, series:[{name:"Impuestos", color:"var(--tax)", values:L.map(r => r.c.tax)},{name:"Pensión + desempleo", color:"var(--soc)", values:L.map(r => r.c.soc)},{name:"Salud + dep.", color:"var(--health)", values:L.map(r => r.c.salud)}]})}</div>
+    <div class="card stack"><h2>Neto disponible (% del bruto)</h2>${lineChart({labels:lb, series:[{name:"Neto disponible", color:"var(--net)", values:L.map(r => r.c.quote)}]})}</div>`;
+}
+function tabAno(){
+  const R = rows(); if (!R.length) return emptyState();
+  const years = [...new Set(R.map(r => r.y))]; if (!years.includes(ui.year)) ui.year = years[years.length - 1];
+  const L = R.filter(r => r.y === ui.year), a = yearAgg(L), P = R.filter(r => r.y === ui.year - 1), pa = P.length === 12 && L.length === 12 ? yearAgg(P) : null;
+  const d = (x, y) => pa && y ? ` <span class="muted small">${x >= y ? "+" : "−"}${pct(Math.abs(x / y - 1) * 100)}</span>` : "";
+  const sinN = S.settings.skip.filter(k => k.startsWith(ui.year + "-")).length, falt = Math.max(0, 12 - L.length - sinN), base = L.filter(r => !n(r.e.steuer_brutto_ez)), B = base.length ? base : L;
+  const pB = a.brutto + falt * median(B.map(r => r.c.brutto)), pD = a.disp + falt * median(B.map(r => r.c.disp)), pSt = a.stBrutto + falt * median(B.map(r => r.c.stBrutto));
+  const T = TARIF[ui.year] || TARIF[2026], zones = [[0,T[0],"0 %","Grundfreibetrag: exento"],[T[0]+1,T[1],"14–24 %","Primera zona progresiva"],[T[1]+1,T[2],"24–42 %","Segunda zona progresiva"],[T[2]+1,T[3],"42 %","Spitzensteuersatz"],[T[3]+1,null,"45 %","Reichensteuer"]];
+  return `<div class="chips">${years.map(y => `<button class="chip ${ui.year === y ? "on" : ""}" data-act="year" data-v="${y}">${y}</button>`).join("")}</div>
+    <div class="hero stack"><span class="label">Neto disponible ${ui.year} · ${L.length}/${12 - sinN} meses${sinN ? " (" + sinN + " sin nómina)" : ""}</span><div class="big">${eur(a.disp)}</div><div class="small muted">${pct(a.quote)} del bruto · carga total ${pct(a.carga)}${d(a.disp, pa && pa.disp)}</div></div>
+    <div class="kpis"><div><span class="k">Bruto</span><span class="v">${eur0(a.brutto)}</span></div><div><span class="k">Neto legal</span><span class="v">${eur0(a.netto)}</span></div><div><span class="k">Transferido</span><span class="v">${eur0(a.ausz)}</span></div>
+      <div><span class="k">Lohnsteuer + Soli</span><span class="v">${eur0(a.tax)}</span></div><div><span class="k">RV + AV</span><span class="v">${eur0(a.rv + a.av)}</span></div><div><span class="k">Salud + dep.</span><span class="v">${eur0(a.salud)}</span></div>
+      <div><span class="k">Pagos únicos</span><span class="v">${eur0(a.sond)}</span></div><div><span class="k">Media mensual</span><span class="v">${eur0(a.disp / (L.length || 1))}</span></div><div><span class="k">Tipo efectivo</span><span class="v">${pct(a.stBrutto > 0 ? a.tax / a.stBrutto * 100 : 0)}</span></div></div>
+    ${falt > 0 ? `<div class="banner"><span><b>Proyección a 12 meses:</b> bruto ${eur0(pB)} · neto disponible ${eur0(pD)}. ${falt === 1 ? "El mes que falta se estima" : "Los " + falt + " meses que faltan se estiman"} con la mediana de un mes ordinario, sin pagos únicos.</span></div>` : ""}
+    <div class="card stack"><h2>Meses de ${ui.year}</h2><div class="chartbox"><table class="t"><thead><tr><th>Mes</th><th>Bruto</th><th>Impuestos</th><th>Seg. social</th><th>Disponible</th><th>%</th></tr></thead><tbody>
+      ${L.map(r => `<tr data-act="goto" data-y="${r.y}" data-m="${r.m}"><td>${MES[r.m]}${r.e.notas ? " ·" : ""}</td><td>${eur0(r.c.brutto)}</td><td>${eur0(r.c.tax)}</td><td>${eur0(r.c.soc + r.c.salud)}</td><td>${eur0(r.c.disp)}</td><td>${Math.round(r.c.quote)}</td></tr>`).join("")}</tbody></table></div><div class="small muted">Toca un mes para abrirlo.</div></div>
+    <div class="card stack"><h2>Tarifa del impuesto ${TARIF[ui.year] ? ui.year : "2026"}</h2><div class="small muted">Base fiscal del año: ${eur0(a.stBrutto)}${falt > 0 ? " (proyectada " + eur0(pSt) + ")" : ""}. Orientativo: la renta imponible real (zvE) es menor, porque descuenta cotizaciones y gastos.</div>
+      ${zones.map(z => `<div class="zone ${pSt >= z[0] && (z[1] === null || pSt <= z[1]) ? "on" : ""}"><span><b>${z[0].toLocaleString("de-DE")} €${z[1] ? " – " + z[1].toLocaleString("de-DE") + " €" : " en adelante"}</b><br><span class="muted small">${z[3]}</span></span><b>${z[2]}</b></div>`).join("")}
+      <div class="small muted">Solidaritätszuschlag: 5,5 % solo si el impuesto anual supera ${(SOLI_FG[ui.year] || SOLI_FG[2026]).toLocaleString("de-DE")} €. Kirchensteuer: no aplica.</div></div>`;
+}
+function tabRev(){
+  const F = findings(); if (!Object.keys(S.months).length) return emptyState();
+  if (!F.length) return `<div class="banner ok"><span>✓ Todas las nóminas cuadran y no falta ningún mes.</span></div>`;
+  const cnt = s => F.filter(f => f.sev === s).length;
+  return `<div class="stack"><h2>Revisión de datos</h2><div class="small muted">Comprobaciones automáticas sobre lo que has apuntado. Nada se cambia sin que tú lo pulses.</div>
+    <div class="chips"><span class="tag">${cnt("err")} importantes</span><span class="tag">${cnt("warn")} avisos</span><span class="tag">${cnt("info")} informativos</span></div></div>
+    <div class="card">${F.map(f => `<div class="finding"><span class="dot ${f.sev}"></span><div class="stack" style="gap:4px;flex:1;min-width:0"><b>${esc(f.title)}</b><span class="small muted">${esc(f.text)}</span>
+      <div class="row">${f.k ? `<button class="linkbtn" data-act="goto" data-y="${f.y}" data-m="${f.m}">Abrir mes</button>` : ""}${f.fix === "empresa" ? `<button class="linkbtn" data-act="fix-empresa">Aplicar la empresa sugerida</button>` : ""}${f.fix === "skip" ? `<button class="linkbtn" data-act="fix-skip" data-keys="${f.keys.join(",")}">Marcar como meses sin nómina</button>` : ""}</div></div></div>`).join("")}</div>`;
+}
+function tabCfg(){
+  const days = S.settings.lastExport ? Math.floor((Date.now() - S.settings.lastExport) / 864e5) : null, nM = Object.keys(S.months).length;
+  return `<div class="card stack"><h2>Seguridad</h2>
+      ${!subtle ? `<div class="banner warn"><span>Este navegador no permite cifrar aquí (hace falta abrir la app por https).</span></div>` : K
+        ? `<div class="banner ok"><span>🔒 Datos cifrados en este dispositivo (AES-256).</span></div>
+           <label class="f"><span class="fl">Bloqueo automático al salir de la app</span><select data-cfg="autolock">${[[0,"Al instante"],[1,"Tras 1 minuto"],[2,"Tras 2 minutos"],[5,"Tras 5 minutos"],[15,"Tras 15 minutos"]].map(([v,l]) => `<option value="${v}"${v === S.settings.autolock ? " selected" : ""}>${l}</option>`).join("")}</select></label>
+           <div class="row"><button class="btn" data-act="lock">Bloquear ahora</button><button class="btn" data-act="pass-change">Cambiar contraseña</button><button class="btn danger" data-act="pass-off">Quitar cifrado</button></div>`
+        : `<div class="banner warn"><span>Tus nóminas se guardan sin cifrar: cualquiera con el móvil desbloqueado puede abrirlas.</span></div>
+           <div class="small muted">Con contraseña, los datos se cifran y la app la pide al abrirse. Si la olvidas no hay forma de recuperarlos, salvo con una copia sin cifrar.</div>
+           <div class="row"><button class="btn primary" data-act="pass-on">Proteger con contraseña</button></div>`}</div>
+    <div class="card stack"><h2>Copia de seguridad</h2>
+      <div class="small muted">${nM} nómina(s) guardadas solo en este dispositivo. ${days === null ? "Aún no has hecho ninguna copia desde esta app." : days === 0 ? "Última copia: hoy." : "Última copia: hace " + days + " día(s)."}</div>
+      <div class="row"><button class="btn primary" data-act="export">Exportar copia</button><button class="btn" data-act="import">Importar copia</button>${localStorage.getItem(LS_PREV) ? `<button class="btn" data-act="undo">Deshacer última importación</button>` : ""}</div>
+      <input type="file" id="file" accept=".json,application/json" hidden></div>
+    <div class="card stack"><h2>Privacidad</h2><div class="small muted">Esta app es un único archivo sin servidor: no carga nada externo y el navegador tiene bloqueada cualquier conexión de salida. Tus datos no salen del dispositivo salvo en las copias que exportes tú.</div>
+      <div class="row"><button class="btn danger" data-act="wipe">Borrar todos los datos</button></div><div class="small muted">Nómina Tracker v${VER}.2</div></div>`;
+}
+const emptyState = () => `<div class="card stack" style="text-align:center;padding:28px 16px"><div class="muted">Todavía no hay nóminas.</div><div class="row" style="justify-content:center"><button class="btn primary" data-act="import">Importar copia</button><button class="btn" data-act="tab" data-tab="mes">Añadir a mano</button></div><input type="file" id="file" accept=".json,application/json" hidden></div>`;
+
+const TABS = [["mes","Mes",'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/>'],["evo","Evolución",'<path d="M4 19V5M4 19h16M8 15l3-4 3 2 4-6"/>'],["ano","Año",'<path d="M5 20V10M10 20V4M15 20v-7M20 20V8"/>'],["rev","Revisión",'<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'],["cfg","Ajustes",'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>']];
+function render(keepScroll){
+  const main = $("main"), st = main.scrollTop, nf = findings().filter(f => f.sev !== "info").length;
+  $("#mlabel").textContent = MES[ui.m] + " " + ui.y; $(".monthnav").style.visibility = ui.tab === "mes" ? "visible" : "hidden";
+  $("#lockbtn").hidden = !K;
+  $("#view").innerHTML = ({mes:tabMes, evo:tabEvo, ano:tabAno, rev:tabRev, cfg:tabCfg})[ui.tab]();
+  $("nav.tabs .wrap").innerHTML = TABS.map(t => `<button data-act="tab" data-tab="${t[0]}" class="${ui.tab === t[0] ? "on" : ""}"><svg viewBox="0 0 24 24">${t[2]}</svg>${t[1]}${t[0] === "rev" && nf ? `<span class="badge">${nf}</span>` : ""}</button>`).join("");
+  main.scrollTop = keepScroll ? st : 0;
+  document.querySelectorAll("[data-chart]").forEach(b => b.scrollLeft = b.scrollWidth);
+}
+function refreshSummary(){ const k = key(ui.y, ui.m), r = rows().find(r => r.k === k), el = $("#sum"); if (r && el) el.innerHTML = summaryHTML(r.e, r.c); }
+
+/* ───────── Acciones ───────── */
+function download(name, text){
+  const blob = new Blob([text], {type:"application/json"});
+  try { const f = new File([blob], name, {type:"application/json"}); if (navigator.canShare && navigator.canShare({files:[f]}) && matchMedia("(pointer:coarse)").matches) { navigator.share({files:[f]}).catch(() => {}); return; } } catch (_) {}
+  const a = document.createElement("a"), url = URL.createObjectURL(blob); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+}
+async function doExport(){
+  let plain = !K;
+  if (K) { const r = await ask({title:"Exportar copia", html:"La copia cifrada solo se abre con tu contraseña actual. La copia sin cifrar la puede leer cualquiera que tenga el archivo.", ok:"Cifrada (recomendada)", extra:`<button type="button" class="linkbtn" data-choice="plain">Exportar sin cifrar</button>`}); if (!r) return; plain = r.choice === "plain"; }
+  const stamp = new Date().toISOString().slice(0,10), payload = {app:APP, v:VER, exported:new Date().toISOString(), months:S.months, skip:S.settings.skip};
+  download(`nomina_backup_${stamp}${plain ? "" : "_cifrada"}.json`, JSON.stringify(plain ? payload : await encrypt(payload), null, plain ? 2 : 0));
+  S.settings.lastExport = Date.now(); save(true); render(true);
+}
+async function doImport(file){
+  try {
+    if (file.size > MAX_IMPORT) throw new Error("El archivo es demasiado grande para ser una copia de nóminas.");
+    let raw = JSON.parse(await file.text());
+    if (raw && raw.enc === true) {
+      if (!subtle) throw new Error("Este navegador no puede descifrar la copia.");
+      const r = await ask({title:"Copia cifrada", fields:[{name:"p", label:"Contraseña de la copia", type:"password"}], ok:"Descifrar"}); if (!r) return;
+      try { raw = (await decrypt(raw, r.p)).data; } catch (_) { throw new Error("Contraseña incorrecta o archivo dañado."); }
+    }
+    const {months, dropped} = sanitize(raw), nNew = Object.keys(months).length, nOld = Object.keys(S.months).length, clash = Object.keys(months).filter(k => S.months[k]).length;
+    let mode = "replace";
+    if (nOld) { const r = await ask({title:"Importar " + nNew + " nómina(s)", html:`Ahora tienes ${nOld}. ${clash} mes(es) existen en ambos sitios.${dropped ? " Se han descartado " + dropped + " valor(es) no válidos." : ""}`,
+        fields:[{name:"mode", label:"Qué hacer", type:"select", value:"merge", options:[["merge","Combinar (el archivo manda en los meses repetidos)"],["replace","Sustituir todo por el archivo"]]}], ok:"Importar"}); if (!r) return; mode = r.mode; }
+    const prev = localStorage.getItem(LS); if (prev) localStorage.setItem(LS_PREV, prev);
+    S.months = mode === "merge" ? {...S.months, ...months} : months;
+    S.settings.skip = cleanSkip([...(mode === "merge" ? S.settings.skip : []), ...cleanSkip(raw.skip)]).filter(x => !S.months[x]);
+    await save(true); const last = sorted().pop(); ui.y = last.y; ui.m = last.m; ui.year = last.y; ui.tab = "mes"; render();
+    toast(nNew + " nómina(s) importadas" + (dropped && !nOld ? " · " + dropped + " valor(es) descartados" : ""));
+  } catch (err) { await ask({title:"No se pudo importar", html:esc(err instanceof SyntaxError ? "El archivo no es un JSON válido." : err.message), cancel:"", ok:"Entendido"}); }
+}
+async function setPassword(change){
+  const r = await ask({title: change ? "Cambiar contraseña" : "Proteger con contraseña",
+    html:"Mínimo 8 caracteres; una frase corta es mejor que un PIN. <b>Si la olvidas, los datos no se pueden recuperar.</b> Guarda antes una copia.",
+    fields:[{name:"a", label:"Nueva contraseña", type:"password", ac:"new-password"},{name:"b", label:"Repítela", type:"password", ac:"new-password"}], ok:"Cifrar datos"});
+  if (!r) return;
+  if (r.a.length < 8) return toast("La contraseña necesita al menos 8 caracteres");
+  if (r.a !== r.b) return toast("Las contraseñas no coinciden");
+  toast("Cifrando…");
+  const salt = crypto.getRandomValues(new Uint8Array(16));
+  K = {key: await deriveKey(r.a, salt, KDF_ITER), salt: b64(salt), iter: KDF_ITER};
+  localStorage.removeItem(LS_PREV);                       /* no dejar copias antiguas sin cifrar */
+  await save(true); render(true); toast("Datos cifrados");
+}
+function lock(){ if (!K) return; clearTimeout(saveTimer); saveChain.then(persist).catch(() => {}).then(() => {
+  lockedRec = JSON.parse(localStorage.getItem(LS)); K = null; S.months = {}; $("#view").innerHTML = ""; document.querySelectorAll(".overlay").forEach(o => o.remove()); showLock(); }); }
+let fails = 0;
+function showLock(){
+  const L = $("#lock"); L.hidden = false; $("#app").hidden = true; const inp = $("#lockpass"); inp.value = ""; $("#lockmsg").textContent = ""; setTimeout(() => inp.focus(), 50);
+}
+async function tryUnlock(pass){
+  const msg = $("#lockmsg"), btn = $("#lock button"); btn.disabled = true; msg.textContent = "Descifrando…";
+  await new Promise(r => setTimeout(r, Math.min(8000, fails ? 400 * 2 ** (fails - 1) : 0)));      /* frena los intentos repetidos */
+  try { const {data, key:k} = await decrypt(lockedRec, pass); K = k; lockedRec = null; fails = 0; loadData(data); $("#lock").hidden = true; $("#app").hidden = false; $("#lockpass").value = ""; start(); }
+  catch (_) { fails++; msg.textContent = "Contraseña incorrecta."; $("#lockpass").select(); }
+  btn.disabled = false;
+}
+
+document.addEventListener("click", async ev => {
+  const tip = ev.target.closest("[data-tip]"); if (tip) { const ro = tip.closest("[data-chart]").nextElementSibling; ro.innerHTML = "<b>" + esc(tip.dataset.tip).replace(" · ", "</b> · "); }
+  const b = ev.target.closest("[data-act]"); if (!b) return; const a = b.dataset.act, k = key(ui.y, ui.m);
+  if (a === "tab") { ui.tab = b.dataset.tab; render(); }
+  else if (a === "prev" || a === "next") { ui.m += a === "next" ? 1 : -1; if (ui.m > 11) { ui.m = 0; ui.y++; } if (ui.m < 0) { ui.m = 11; ui.y--; } ui.open.clear(); render(); }
+  else if (a === "pick") pickMonth();
+  else if (a === "goto") { ui.y = +b.dataset.y; ui.m = +b.dataset.m; ui.tab = "mes"; ui.open.clear(); render(); }
+  else if (a === "evo") { ui.evo = b.dataset.v; render(true); }
+  else if (a === "evoy") { ui.evoYear = +b.dataset.v; render(true); }
+  else if (a === "year") { ui.year = +b.dataset.v; render(true); }
+  else if (a === "help") { ui.help.has(b.dataset.k) ? ui.help.delete(b.dataset.k) : ui.help.add(b.dataset.k); render(true); }
+  else if (a === "pm") { const inp = b.parentElement.querySelector("input"); inp.value = inp.value.startsWith("-") ? inp.value.slice(1) : "-" + inp.value; commit(inp); }
+  else if (a === "new" || a === "new-copy") { const e = emptyEntry(ui.y, ui.m);
+    if (a === "new-copy") { const p = sorted().filter(r => r.y < ui.y || (r.y === ui.y && r.m < ui.m)).pop().e; LFD_COPY.forEach(f => e[f] = p[f] ?? ""); e.empresa = p.empresa; e.aseguradora = p.aseguradora; }
+    S.months[k] = e; S.settings.skip = S.settings.skip.filter(x => x !== k); ui.open = new Set(a === "new" ? ["comp","brutto"] : ["brutto","neto"]); save(true); render(); }
+  else if (a === "del") { if (await ask({title:"Eliminar " + MES_L[ui.m] + " " + ui.y, html:"Se borra la nómina de este mes. No se puede deshacer.", ok:"Eliminar", danger:true})) { delete S.months[k]; save(true); render(); } }
+  else if (a === "fix-empresa") { let c = 0; sorted().forEach(r => { const x = autoEmpresa(r.y, r.m); if (x !== "other" && r.e.empresa !== x) { r.e.empresa = x; c++; } }); save(true); render(true); toast("Empresa corregida en " + c + " mes(es)"); }
+  else if (a === "fix-skip") { S.settings.skip = cleanSkip([...S.settings.skip, ...b.dataset.keys.split(",")]).filter(x => !S.months[x]); save(true); render(true); }
+  else if (a === "skip-month") { S.settings.skip = S.settings.skip.includes(k) ? S.settings.skip.filter(x => x !== k) : cleanSkip([...S.settings.skip, k]); save(true); render(true); }
+  else if (a === "export") doExport();
+  else if (a === "import") { let f = $("#file"); if (!f) { ui.tab = "cfg"; render(); f = $("#file"); } f.click(); }
+  else if (a === "undo") { if (await ask({title:"Deshacer importación", html:"Vuelves a los datos que tenías justo antes de la última importación.", ok:"Deshacer"})) { const p = JSON.parse(localStorage.getItem(LS_PREV)); let data = p.data;
+      if (p.enc) { try { data = JSON.parse(td.decode(await subtle.decrypt({name:"AES-GCM", iv:ub64(p.iv)}, K.key, ub64(p.ct)))); } catch (_) { toast("La copia anterior usa otra contraseña"); return; } }
+      loadData(data); localStorage.removeItem(LS_PREV); await save(true); render(); } }
+  else if (a === "pass-on") setPassword(false);
+  else if (a === "pass-change") setPassword(true);
+  else if (a === "pass-off") { if (await ask({title:"Quitar cifrado", html:"Los datos volverán a guardarse sin cifrar en este dispositivo.", ok:"Quitar cifrado", danger:true})) { K = null; localStorage.removeItem(LS_PREV); await save(true); render(true); } }
+  else if (a === "lock") lock();
+  else if (a === "wipe") { const r = await ask({title:"Borrar todos los datos", html:"Escribe <b>BORRAR</b> para eliminar todas las nóminas de este dispositivo. No se puede deshacer.", fields:[{name:"t", label:"Confirmación"}], ok:"Borrar todo", danger:true}); if (r && r.t.trim().toUpperCase() === "BORRAR") { localStorage.removeItem(LS); localStorage.removeItem(LS_PREV); K = null; S.months = {}; render(); toast("Datos borrados"); } }
+});
+async function pickMonth(){
+  let y = ui.y; const o = document.createElement("div"); o.className = "overlay";
+  const draw = () => o.innerHTML = `<div class="sheet"><div class="row spread"><button class="btn sm" data-py="-1">‹</button><h3>${y}</h3><button class="btn sm" data-py="1">›</button></div><div class="mgrid">${MES.map((m,i) => `<button data-pm="${i}" class="${S.months[key(y,i)] ? "has" : ""} ${y === ui.y && i === ui.m ? "cur" : ""}">${m}</button>`).join("")}</div><div class="small muted">El punto marca los meses con nómina.</div></div>`;
+  o.addEventListener("click", ev => { ev.stopPropagation(); const t = ev.target; if (t === o) return o.remove(); if (t.dataset.py) { y += +t.dataset.py; draw(); } if (t.dataset.pm) { ui.y = y; ui.m = +t.dataset.pm; ui.open.clear(); o.remove(); render(); } });
+  draw(); document.body.appendChild(o);
+}
+function commit(inp){
+  const e = S.months[key(ui.y, ui.m)]; if (!e) return; const f = inp.dataset.f; if (!NUM_SET.has(f)) return;
+  const v = parseNum(inp.value); inp.parentElement.style.borderColor = v === null ? "var(--tax)" : "";
+  if (v === null) return;
+  e[f] = inp.value.trim() === "" ? "" : String(round2(v)); save(); refreshSummary();
+}
+document.addEventListener("input", ev => { const t = ev.target; if (t.dataset.f) commit(t); else if (t.dataset.s === "notas") { const e = S.months[key(ui.y, ui.m)]; if (e) { e.notas = t.value.slice(0, 1000); save(); } } });
+document.addEventListener("change", ev => { const t = ev.target, e = S.months[key(ui.y, ui.m)];
+  if (t.id === "file") { if (t.files[0]) doImport(t.files[0]); t.value = ""; return; }
+  if (t.dataset.cfg === "autolock") { S.settings.autolock = +t.value; save(true); return; }
+  if (!e) return;
+  if (t.dataset.s === "empresa" && EMPRESAS.some(x => x.id === t.value)) { e.empresa = t.value; save(true); render(true); }
+  else if (t.dataset.s === "aseguradora" && ASEG.some(x => x.id === t.value)) { e.aseguradora = t.value; save(true); render(true); }
+  else if (t.dataset.f) { commit(t); const v = parseNum(t.value); if (v !== null && t.value.trim() !== "") t.value = String(round2(v)).replace(".", ","); save(true); }
+  else save(true); });
+document.addEventListener("toggle", ev => { const d = ev.target; if (d.dataset && d.dataset.sec) d.open ? ui.open.add(d.dataset.sec) : ui.open.delete(d.dataset.sec); }, true);
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { hiddenAt = Date.now(); if (saveTimer) save(true); if (K && S.settings.autolock === 0) lock(); }
+  else if (K && hiddenAt && Date.now() - hiddenAt > S.settings.autolock * 60000) lock(); });
+window.addEventListener("pagehide", () => { if (saveTimer) save(true); });
+$("#lock form").addEventListener("submit", ev => { ev.preventDefault(); tryUnlock($("#lockpass").value); });
+$("#lockreset").addEventListener("click", async () => { const r = await ask({title:"He olvidado la contraseña", html:"No se puede recuperar. Lo único posible es borrar los datos cifrados de este dispositivo y volver a importar una copia. Escribe <b>BORRAR</b> para continuar.", fields:[{name:"t", label:"Confirmación"}], ok:"Borrar datos", danger:true});
+  if (r && r.t.trim().toUpperCase() === "BORRAR") { localStorage.removeItem(LS); localStorage.removeItem(LS_PREV); location.reload(); } });
+
+function start(){ const last = sorted().pop(), cur = S.months[key(ui.y, ui.m)]; if (last && !cur) { ui.y = last.y; ui.m = last.m; } ui.year = ui.y; render(); }
+(function init(){
+  let rec = null; try { rec = JSON.parse(localStorage.getItem(LS)); } catch (_) {}
+  if (rec && rec.enc === true) { lockedRec = rec; if (!subtle) { $("#lockmsg").textContent = "Este navegador no puede descifrar los datos aquí."; } showLock(); return; }
+  if (rec && rec.data) loadData(rec.data);
+  start();
+})();
+</script>
+</body>
+</html>
