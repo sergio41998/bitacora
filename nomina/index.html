@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4A2Kve+0E8Fh8Sb5YIDPcRCxiHNw46ymzuKktvNBpII='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KvOSrIxG3gvlzpHP681BJNL/eh7CVtIz7VBYEQN4Lkc='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Nómina</title>
@@ -139,6 +139,7 @@ nav.tabs .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--
 .btn.primary.danger{background:var(--tax);border-color:var(--tax);color:#fff}
 .btn:disabled{opacity:.5}
 input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
+.kpis.ch .v{font-size:12.5px;white-space:normal;overflow:visible}
 </style>
 </head>
 <body>
@@ -168,7 +169,9 @@ const EMPRESAS = [
   {id:"orbital", name:"Orbital Critical Systems GmbH", short:"Orbital"},
   {id:"heimann", name:"Ingenieurbüro Heimann", short:"Heimann"},
   {id:"airbus",  name:"Airbus Defence & Space GmbH", short:"Airbus"},
+  {id:"elleon",  name:"Elleon AG (Jet Aviation Basel)", short:"Elleon"},
   {id:"other",   name:"Otra empresa", short:"Otra"}];
+const PAISES = [{id:"de", name:"Alemania (EUR)"}, {id:"ch", name:"Suiza (CHF)"}];
 const ASEG = [
   {id:"aok",      name:"AOK Bayern",      short:"AOK",      tipo:"gkv"},
   {id:"tk",       name:"TK (GKV)",        short:"TK",       tipo:"gkv"},
@@ -182,7 +185,9 @@ const autoEmpresa = (y, m) => { const d = ym(y, m);
   if (d >= 202212 && d <= 202410) return "orbital";
   if (d >= 202501 && d <= 202512) return "heimann";
   if (d >= 202601 && d <= 202612) return "airbus";
+  if (d >= 202701) return "elleon";
   return "other"; };
+const autoPais = (y, m) => ym(y, m) >= 202701 ? "ch" : "de";
 const autoAseg = (y, m) => { const d = ym(y, m);
   if (d <= 202406) return "aok";
   if (d <= 202601) return "tk";
@@ -227,10 +232,26 @@ const F_NA = [
 const F_NETO = [
   ["gesetzl_netto","Gesetzl. Netto","Neto legal","Bruto menos impuestos y seguridad social."],
   ["auszahlungsbetrag","Auszahlungsbetrag","Importe transferido","Lo que llega a tu cuenta."]];
+const F_CH_LOHN = [
+  ["ch_monatslohn","Monatslohn","Salario mensual","Sueldo base del mes."],
+  ["ch_13","13. Monatslohn","Paga 13","Parte de la paga 13 cobrada este mes."],
+  ["ch_bonus","Bonus / Prämien","Bonus y primas","Antigüedad, objetivos u otros pagos variables."],
+  ["ch_zulagen","Zulagen","Otros complementos","Complementos que forman parte del bruto."],
+  ["ch_spesen","Spesen","Gastos reembolsados","Dietas y gastos que te devuelven. No son salario: no entran en el bruto, pero sí en lo que cobras."]];
+const F_CH_ABZ = [
+  ["ch_ahv","AHV / IV / EO","Pensión estatal (1.er pilar)","Vejez, invalidez y pérdida de ingresos. Es un porcentaje fijo del bruto."],
+  ["ch_alv","ALV","Desempleo","Seguro de desempleo. Es un porcentaje fijo del bruto, hasta un tope anual."],
+  ["ch_bvg","BVG / Pensionskasse","Pensión de empresa (2.º pilar)","Tu aportación al plan de pensiones de la empresa."],
+  ["ch_nbu","NBU","Accidente no laboral","Seguro de accidentes fuera del trabajo."],
+  ["ch_ktg","KTG","Baja por enfermedad","Seguro que cubre el sueldo si enfermas."],
+  ["ch_qst","Quellensteuer","Impuesto en origen","Impuesto sobre la renta retenido en la nómina. Déjalo vacío si no te lo retienen."],
+  ["ch_sonst","Sonstige Abzüge","Otros descuentos","Cualquier otro descuento de la nómina."]];
+const CH_KEYS = [...F_CH_LOHN.map(f=>f[0]), ...F_CH_ABZ.map(f=>f[0]), "ch_lamal", "ch_fx"];
+const CH_COPY = ["ch_monatslohn","ch_zulagen","ch_ahv","ch_alv","ch_bvg","ch_nbu","ch_ktg","ch_qst","ch_sonst","ch_lamal"];
 const AG_KEYS = ["ag_zuschuss_kv","ag_zuschuss_zusatz","ag_zuschuss_pv","ag_zuschuss_kv_privat","ag_zuschuss_pv_privat"];
 const NUM_KEYS = [...F_COMP.map(f=>f[0]),"gesamtbrutto","steuerfrei",
   ...F_BRUTTO.flatMap(f=>[f[0]+"_ez",f[0]+"_lfd"]), ...F_ABZ.flatMap(f=>[f[0]+"_ez",f[0]+"_lfd"]),
-  "y137_kv","y128_pv",...AG_KEYS,"pkv_prima",...F_NA.map(f=>f[0]),...F_NETO.map(f=>f[0])];
+  "y137_kv","y128_pv",...AG_KEYS,"pkv_prima",...F_NA.map(f=>f[0]),...F_NETO.map(f=>f[0]),...CH_KEYS];
 const NUM_SET = new Set(NUM_KEYS);
 const LFD_COPY = ["grundentgelt","leistungsentgelt","anp_lst","grundverdienst",
   ...F_BRUTTO.map(f=>f[0]+"_lfd"), ...F_ABZ.map(f=>f[0]+"_lfd"),
@@ -253,17 +274,20 @@ function parseNum(v){
   return /^-?\d{0,9}(\.\d{0,4})?$/.test(s) && /\d/.test(s) ? Number(s) : null;
 }
 const n = v => parseNum(v) ?? 0;
-const eur = (v, d=2) => Number(v).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d}) + " €";
+let CUR = "€";          /* moneda de lo que se está pintando: "€" o "CHF" */
+const money = (v, cur, d=2) => Number(v).toLocaleString("de-DE",{minimumFractionDigits:d,maximumFractionDigits:d}) + " " + cur;
+const eur = (v, d=2) => money(v, CUR, d);
 const eur0 = v => eur(v, 0);
 const pct = v => Number(v).toLocaleString("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1}) + " %";
 const kfmt = v => Math.abs(v) >= 1000 ? (v/1000).toLocaleString("de-DE",{maximumFractionDigits:1}) + "k" : String(Math.round(v));
 const key = (y, m) => y + "-" + m;
 const tipoOf = e => (ASEG.find(a => a.id === e.aseguradora) || ASEG[1]).tipo;
 const median = a => { if (!a.length) return 0; const s=[...a].sort((x,y)=>x-y), h=s.length>>1; return s.length%2 ? s[h] : (s[h-1]+s[h])/2; };
-function emptyEntry(y, m){ const e = {}; NUM_KEYS.forEach(k => e[k] = ""); e.notas = ""; e.empresa = autoEmpresa(y,m); e.aseguradora = autoAseg(y,m); return e; }
+function emptyEntry(y, m){ const e = {}; NUM_KEYS.forEach(k => e[k] = ""); e.notas = ""; e.empresa = autoEmpresa(y,m); e.aseguradora = autoAseg(y,m); e.pais = autoPais(y,m); return e; }
 
 /* ───────── Estado ───────── */
-const S = {months:{}, settings:{autolock:2, lastExport:0, skip:[]}};
+const FX_DEF = 1.08, validFx = x => Number.isFinite(x) && x >= 0.5 && x <= 2;
+const S = {months:{}, settings:{autolock:2, lastExport:0, skip:[], fx:FX_DEF}};
 const validKey = k => { const m = /^(\d{4})-(\d{1,2})$/.exec(String(k)); return !!m && +m[1] >= 2000 && +m[1] <= 2100 && +m[2] <= 11; };
 const cleanSkip = a => Array.isArray(a) ? [...new Set(a.filter(validKey).map(String))].slice(0, 600) : [];
 const now = new Date();
@@ -277,6 +301,13 @@ const sorted = () => Object.keys(S.months).map(k => { const [y,m] = k.split("-")
 
 /* ───────── Cálculo ───────── */
 function calc(e, primaFallback){
+  if (e.pais === "ch") {                                     /* nómina suiza, en CHF */
+    const brutto = n(e.gesamtbrutto), netto = n(e.gesetzl_netto), tax = n(e.ch_qst), rv = n(e.ch_ahv) + n(e.ch_bvg), av = n(e.ch_alv);
+    const enf = n(e.ch_nbu) + n(e.ch_ktg), fuera = n(e.ch_lamal), na = n(e.ch_sonst), auszCalc = netto + n(e.ch_spesen);
+    const auszIn = String(e.auszahlungsbetrag ?? "").trim() !== "", ausz = auszIn ? n(e.auszahlungsbetrag) : auszCalc, disp = ausz - fuera;
+    return {t:"ch", ch:true, cur:"CHF", brutto, netto, frei:0, lst:tax, soli:0, tax, rv, av, soc:rv + av, salud:enf + fuera, ag:0, na, ausz, auszCalc, auszIn, disp, fuera, enNomina:0, primaEstimada:false,
+      stBrutto:brutto, cuadreNeto: round2(brutto - tax - rv - av - enf - na - netto), cuadreAusz: auszIn ? round2(auszCalc - ausz) : 0, quote: brutto > 0 ? disp / brutto * 100 : 0};
+  }
   const t = tipoOf(e), s2 = p => n(e[p+"_ez"]) + n(e[p+"_lfd"]);
   const lst = s2("lst"), soli = s2("soli"), rv = s2("rv"), av = s2("av");
   const brutto = n(e.gesamtbrutto), netto = n(e.gesetzl_netto), frei = n(e.steuerfrei);
@@ -291,7 +322,7 @@ function calc(e, primaFallback){
   const ausz = auszIn ? n(e.auszahlungsbetrag) : auszCalc;
   const disp = ausz - fuera;                                   /* lo que realmente te queda */
   const tax = lst + soli, soc = rv + av;
-  return {t, brutto, netto, frei, lst, soli, tax, rv, av, soc, salud, ag, na, ausz, auszCalc, auszIn, disp, fuera, enNomina, primaEstimada,
+  return {t, ch:false, cur:"€", brutto, netto, frei, lst, soli, tax, rv, av, soc, salud, ag, na, ausz, auszCalc, auszIn, disp, fuera, enNomina, primaEstimada,
     stBrutto: s2("steuer_brutto"),
     cuadreNeto: round2(brutto - tax - soc - gkvSS - netto),
     cuadreAusz: auszIn ? round2(auszCalc - ausz) : 0,
@@ -301,11 +332,13 @@ function calc(e, primaFallback){
 function rows(){
   let lastPrima = 0;
   return sorted().map(r => { const c = calc(r.e, lastPrima); if (c.t === "pkv" && n(r.e.pkv_prima)) lastPrima = n(r.e.pkv_prima);
+    c.fx = c.ch ? (validFx(n(r.e.ch_fx)) ? n(r.e.ch_fx) : S.settings.fx) : 1;
     return {...r, c, label: MES[r.m] + " " + String(r.y).slice(2)}; });
 }
-function yearAgg(list){
+function yearAgg(list, conv){                              /* conv: pasar los CHF a EUR con el tipo de cambio de cada mes */
   const a = {brutto:0, netto:0, disp:0, ausz:0, tax:0, lst:0, soli:0, rv:0, av:0, salud:0, sond:0, stBrutto:0, n:list.length};
-  list.forEach(r => { ["brutto","netto","disp","ausz","tax","lst","soli","rv","av","salud","stBrutto"].forEach(k => a[k] += r.c[k]); a.sond += n(r.e.sonderzahlung); });
+  list.forEach(r => { const f = conv ? r.c.fx : 1; ["brutto","netto","disp","ausz","tax","lst","soli","rv","av","salud","stBrutto"].forEach(k => a[k] += r.c[k] * f);
+    a.sond += (r.c.ch ? n(r.e.ch_13) + n(r.e.ch_bonus) : n(r.e.sonderzahlung)) * f; });
   a.quote = a.brutto > 0 ? a.disp / a.brutto * 100 : 0;
   a.carga = a.brutto > 0 ? (a.tax + a.rv + a.av + a.salud) / a.brutto * 100 : 0;
   return a;
@@ -321,7 +354,7 @@ function findings(){
     if (miss.length) out.push({sev:"warn", title:"Faltan " + miss.length + " mes(es) en medio del histórico", fix:"skip", keys:missK, text: miss.join(", ") + ". Si no hubo nómina (paro, excedencia…), márcalos y dejan de contar como pendientes."});
   }
   const empFix = [];
-  R.forEach((r, i) => { const e = r.e, c = r.c, prev = i ? R[i-1] : null;
+  R.forEach((r, i) => { const e = r.e, c = r.c, prev = i ? R[i-1] : null; CUR = c.cur;
     if (e.empresa !== autoEmpresa(r.y, r.m) && autoEmpresa(r.y, r.m) !== "other") empFix.push(r);
     if (c.brutto > 0 && Math.abs(c.stBrutto + c.frei - c.brutto) > TOL)
       add(r, c.stBrutto + c.frei > c.brutto ? "err" : "info", "Bruto total ≠ base fiscal",
@@ -342,6 +375,7 @@ function findings(){
     if (prev && n(e.lst_ez) && ["lst_ez","rv_ez","av_ez"].every(k => n(e[k]) && e[k] === prev.e[k]))
       add(r, "warn", "Pagos únicos idénticos al mes anterior", "Lohnsteuer, RV y AV de EZ son iguales a los de " + name(prev) + "; puede ser un copiado accidental.");
   });
+  CUR = "€";
   if (empFix.length) out.push({sev:"warn", title:"Empresa distinta de tu cronología en " + empFix.length + " mes(es)", fix:"empresa",
     text: empFix.map(r => MES[r.m] + " " + r.y + " (" + (EMPRESAS.find(x=>x.id===r.e.empresa)?.short || "—") + " → " + EMPRESAS.find(x=>x.id===autoEmpresa(r.y,r.m)).short + ")").join(", ") + ". Solo cambia la etiqueta de empresa; las cifras no se tocan."});
   const o = {err:0, warn:1, info:2};
@@ -397,6 +431,7 @@ function sanitize(raw){
     if (typeof d.notas === "string") e.notas = d.notas.slice(0, 1000);
     if (EMPRESAS.some(x => x.id === d.empresa)) e.empresa = d.empresa;
     if (ASEG.some(x => x.id === d.aseguradora)) e.aseguradora = d.aseguradora;
+    if (PAISES.some(x => x.id === d.pais)) e.pais = d.pais;
     months[key(y, m)] = e;
   }
   if (!Object.keys(months).length) throw new Error("El archivo no contiene nóminas válidas.");
@@ -406,7 +441,7 @@ function loadData(data){
   let months = {}; try { months = sanitize(data.months || {}).months; } catch (_) {}
   S.months = months;
   const st = data.settings || {};
-  S.settings = {autolock: [0,1,2,5,15].includes(st.autolock) ? st.autolock : 2, lastExport: Number(st.lastExport) || 0, skip: cleanSkip(st.skip).filter(k => !months[k])};
+  S.settings = {autolock: [0,1,2,5,15].includes(st.autolock) ? st.autolock : 2, lastExport: Number(st.lastExport) || 0, skip: cleanSkip(st.skip).filter(k => !months[k]), fx: validFx(Number(st.fx)) ? Number(st.fx) : FX_DEF};
 }
 
 /* ───────── Interfaz: piezas ───────── */
@@ -430,7 +465,7 @@ function ask({title, html="", fields=[], ok="Aceptar", cancel="Cancelar", danger
 }
 const field = (k, de, es, desc, e, opt={}) => `<div class="f">${opt.tag ? "" : `<span class="fl">${esc(de)}${desc ? `<button type="button" class="info" data-act="help" data-k="${k}" aria-label="Qué es">i</button>` : ""}</span>
   ${es ? `<span class="fe">${esc(es)}</span>` : ""}${ui.help.has(k) && desc ? `<span class="help">${esc(desc)}</span>` : ""}`}
-  <div class="inp">${opt.tag ? `<small>${opt.tag}</small>` : ""}<button type="button" class="pm" data-act="pm" data-k="${k}" aria-label="Cambiar signo" tabindex="-1">±</button><input inputmode="decimal" enterkeyhint="next" autocomplete="off" data-f="${k}" value="${esc(String(e[k] ?? "").replace(".", ","))}" placeholder="0,00" aria-label="${esc(de + (opt.tag ? " " + opt.tag : ""))}"><span class="u">€</span></div></div>`;
+  <div class="inp">${opt.tag ? `<small>${opt.tag}</small>` : ""}<button type="button" class="pm" data-act="pm" data-k="${k}" aria-label="Cambiar signo" tabindex="-1">±</button><input inputmode="decimal" enterkeyhint="next" autocomplete="off" data-f="${k}" value="${esc(String(e[k] ?? "").replace(".", ","))}" placeholder="0,00" aria-label="${esc(de + (opt.tag ? " " + opt.tag : ""))}"><span class="u">${opt.unit || CUR}</span></div></div>`;
 const pairRow = (p, de, es, desc, e) => `<div class="f"><span class="fl">${esc(de)}<button type="button" class="info" data-act="help" data-k="${p}">i</button></span><span class="fe">${esc(es)}</span>
   ${ui.help.has(p) ? `<span class="help">${esc(desc)}</span>` : ""}<div class="pair">${field(p+"_lfd",de,"","",e,{tag:"lfd."})}${field(p+"_ez",de,"","",e,{tag:"EZ"})}</div></div>`;
 const sec = (id, title, sub, body) => `<details class="sec" data-sec="${id}"${ui.open.has(id) ? " open" : ""}><summary><span>${title}</span><small>${sub}</small></summary><div class="body">${body}</div></details>`;
@@ -470,27 +505,29 @@ const chartWrap = (W, H, g, series) => `<div class="chartbox" data-chart><svg wi
 
 /* ───────── Pestañas ───────── */
 function summaryHTML(e, c){
-  const parts = [["Neto disponible", Math.max(0,c.disp), "var(--net)"], ["Impuestos", c.tax, "var(--tax)"], ["Pensión + desempleo", c.soc, "var(--soc)"], ["Salud + dependencia", Math.max(0,c.salud), "var(--health)"]];
+  CUR = c.cur;
+  const parts = [["Neto disponible", Math.max(0,c.disp), "var(--net)"], ["Impuestos", c.tax, "var(--tax)"], ["Pensión + desempleo", c.soc, "var(--soc)"], [c.ch ? "Salud + accidentes" : "Salud + dependencia", Math.max(0,c.salud), "var(--health)"]];
   const tot = parts.reduce((a,p) => a + Math.max(0,p[1]), 0) || 1, emp = EMPRESAS.find(x => x.id === e.empresa), as = ASEG.find(x => x.id === e.aseguradora);
   const ok = Math.abs(c.cuadreNeto) <= TOL && Math.abs(c.cuadreAusz) <= TOL;
-  return `<div class="hero stack"><div class="row spread"><span class="label">Neto disponible</span><span class="chips"><span class="tag">${esc(emp ? emp.short : "—")}</span><span class="tag">${esc(as ? as.short : "—")}</span></span></div>
+  return `<div class="hero stack"><div class="row spread"><span class="label">Neto disponible</span><span class="chips"><span class="tag">${esc(emp ? emp.short : "—")}</span><span class="tag">${c.ch ? "Suiza" : esc(as ? as.short : "—")}</span></span></div>
     <div class="big">${eur(c.disp)}</div>
-    <div class="small muted">${c.t === "pkv" ? "Transferido " + eur(c.ausz) + " − prima PKV " + eur(c.fuera) + (c.primaEstimada ? " (estimada)" : "") : "Lo que llega a tu cuenta"} · ${pct(c.quote)} del bruto</div></div>
+    <div class="small muted">${c.t === "pkv" ? "Transferido " + eur(c.ausz) + " − prima PKV " + eur(c.fuera) + (c.primaEstimada ? " (estimada)" : "") : c.ch && c.fuera ? "Cobrado " + eur(c.ausz) + " − seguro médico " + eur(c.fuera) : "Lo que llega a tu cuenta"} · ${pct(c.quote)} del bruto${c.ch ? " · ≈ " + money(c.disp * c.fx, "€") : ""}</div></div>
     <div class="split">${parts.map(p => `<i style="width:${Math.max(0,p[1]) / tot * 100}%;background:${p[2]}"></i>`).join("")}</div>
     <div class="legend">${parts.map(p => `<span><b style="background:${p[2]}"></b>${p[0]} <span>${eur0(p[1])}</span></span>`).join("")}</div>
-    <div class="kpis"><div><span class="k">Bruto</span><span class="v">${eur(c.brutto)}</span></div><div><span class="k">Neto legal</span><span class="v">${eur(c.netto)}</span></div><div><span class="k">Transferido</span><span class="v">${eur(c.ausz)}</span></div>
-      <div><span class="k">Lohnsteuer${c.soli ? " + Soli" : ""}</span><span class="v">${eur(c.tax)}</span></div><div><span class="k">RV + AV</span><span class="v">${eur(c.soc)}</span></div><div><span class="k">${c.t === "gkv" ? "KV + PV" : "Seguro (tu coste)"}</span><span class="v">${eur(c.salud)}</span></div></div>
+    <div class="kpis${c.ch ? " ch" : ""}"><div><span class="k">Bruto</span><span class="v">${eur(c.brutto)}</span></div><div><span class="k">${c.ch ? "Nettolohn" : "Neto legal"}</span><span class="v">${eur(c.netto)}</span></div><div><span class="k">${c.ch ? "Cobrado" : "Transferido"}</span><span class="v">${eur(c.ausz)}</span></div>
+      <div><span class="k">${c.ch ? "Quellensteuer" : "Lohnsteuer" + (c.soli ? " + Soli" : "")}</span><span class="v">${eur(c.tax)}</span></div><div><span class="k">${c.ch ? "AHV + ALV + BVG" : "RV + AV"}</span><span class="v">${eur(c.soc)}</span></div><div><span class="k">${c.ch ? "NBU + KTG + seguro" : c.t === "gkv" ? "KV + PV" : "Seguro (tu coste)"}</span><span class="v">${eur(c.salud)}</span></div></div>
     ${c.brutto || c.netto ? `<div class="banner ${ok ? "ok" : "warn"}"><span>${ok ? "✓ La nómina cuadra: bruto, deducciones, neto y transferencia son coherentes." : "⚠ No cuadra" + (Math.abs(c.cuadreNeto) > TOL ? " · neto: " + eur(c.cuadreNeto) : "") + (Math.abs(c.cuadreAusz) > TOL ? " · transferencia: " + eur(c.cuadreAusz) : "")}</span>${ok ? "" : `<button class="linkbtn" data-act="tab" data-tab="rev">Ver revisión</button>`}</div>` : ""}`;
 }
 function tabMes(){
   const k = key(ui.y, ui.m), e = S.months[k];
   if (!e) { const prev = sorted().filter(r => r.y < ui.y || (r.y === ui.y && r.m < ui.m)).pop();
     return `<div class="card stack" style="text-align:center;padding:28px 16px"><h2>${MES_L[ui.m]} ${ui.y}</h2><div class="muted">${S.settings.skip.includes(k) ? "Marcado como mes sin nómina (paro, excedencia…)." : "No hay nómina apuntada este mes."}</div>
-      <div class="row" style="justify-content:center"><button class="btn primary" data-act="new">Añadir nómina</button><button class="btn" data-act="skip-month">${S.settings.skip.includes(k) ? "Quitar la marca" : "Mes sin nómina"}</button>${prev ? `<button class="btn" data-act="new-copy">Copiar lo fijo de ${MES[prev.m]} ${prev.y}</button>` : ""}</div></div>
+      <div class="row" style="justify-content:center"><button class="btn primary" data-act="new">Añadir nómina</button><button class="btn" data-act="skip-month">${S.settings.skip.includes(k) ? "Quitar la marca" : "Mes sin nómina"}</button>${prev && (prev.e.pais || "de") === autoPais(ui.y, ui.m) ? `<button class="btn" data-act="new-copy">Copiar lo fijo de ${MES[prev.m]} ${prev.y}</button>` : ""}</div></div>
       ${Object.keys(S.months).length ? "" : `<div class="banner"><span>¿Vienes de la versión anterior? Importa tu copia <b>nomina_backup_….json</b>.</span><button class="linkbtn" data-act="import">Importar</button></div>`}`; }
   const c = rows().find(r => r.k === k).c, t = c.t, abz = F_ABZ.filter(f => t === "gkv" || f[4]);
+  CUR = c.cur; if (c.ch) return tabMesCH(e, c);
   return `<div class="stack" id="sum">${summaryHTML(e, c)}</div>
-    ${sec("ctx","Empresa y seguro", esc(TIPO_TXT[t]), `<div class="fgrid"><label class="f"><span class="fl">Empresa</span><select data-s="empresa">${EMPRESAS.map(x => `<option value="${x.id}"${x.id === e.empresa ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>
+    ${sec("ctx","Empresa y seguro", esc(TIPO_TXT[t]), paisSel(e) + `<div class="fgrid"><label class="f"><span class="fl">Empresa</span><select data-s="empresa">${EMPRESAS.map(x => `<option value="${x.id}"${x.id === e.empresa ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>
       <label class="f"><span class="fl">Aseguradora</span><select data-s="aseguradora">${ASEG.map(x => `<option value="${x.id}"${x.id === e.aseguradora ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label></div>`)}
     ${sec("comp","Componentes salariales","Entgeltbestandteile", `<div class="fgrid">${F_COMP.map(f => field(f[0],f[1],f[2],f[3],e)).join("")}</div>`)}
     ${sec("brutto","Bases brutas","Bruttoentgelte", `<div class="fgrid">${field("gesamtbrutto","Gesamtbrutto","Bruto total","Suma de todo lo devengado en el mes.",e)}${field("steuerfrei","Steuerfreie Bezüge","Pagos exentos","Parte del bruto que no tributa ni cotiza, como la Inflationsausgleichsprämie.",e)}</div>` + F_BRUTTO.map(f => pairRow(f[0],f[1],f[2],f[3],e)).join(""))}
@@ -501,12 +538,25 @@ function tabMes(){
       <label class="f"><span class="fl">Notas del mes</span><textarea data-s="notas" maxlength="1000" placeholder="Nachberechnung, subida salarial, cambio de banda…">${esc(e.notas)}</textarea></label>`)}
     <button class="btn danger" data-act="del">Eliminar la nómina de ${MES_L[ui.m]} ${ui.y}</button>`;
 }
+const paisSel = e => `<label class="f"><span class="fl">País de la nómina</span><select data-s="pais">${PAISES.map(x => `<option value="${x.id}"${x.id === (e.pais || "de") ? " selected" : ""}>${x.name}</option>`).join("")}</select></label>`;
+function tabMesCH(e, c){
+  return `<div class="stack" id="sum">${summaryHTML(e, c)}</div>
+    ${sec("ctx","Empresa y país","Suiza · CHF", paisSel(e) + `<label class="f"><span class="fl">Empresa</span><select data-s="empresa">${EMPRESAS.map(x => `<option value="${x.id}"${x.id === e.empresa ? " selected" : ""}>${esc(x.name)}</option>`).join("")}</select></label>`)}
+    ${sec("chlohn","Salario","Lohn", `<div class="fgrid">${F_CH_LOHN.map(f => field(f[0],f[1],f[2],f[3],e)).join("")}${field("gesamtbrutto","Bruttolohn","Bruto total","Suma de salario, paga 13, bonus y complementos. Sin los gastos reembolsados.",e)}</div>`)}
+    ${sec("chabz","Deducciones","Abzüge", `<div class="fgrid">${F_CH_ABZ.map(f => field(f[0],f[1],f[2],f[3],e)).join("")}</div>`)}
+    ${sec("chseg","Seguro médico","Fuera de la nómina", `<div class="fgrid">${field("ch_lamal","Krankenkasse (prima mensual)","Lo que pagas tú al seguro","En Suiza el seguro médico no se descuenta en la nómina: lo pagas aparte. Apúntalo aquí para saber lo que te queda de verdad.",e)}</div>`)}
+    ${sec("neto","Neto y notas","", `<div class="fgrid">${field("gesetzl_netto","Nettolohn","Neto","Bruto menos todas las deducciones.",e)}${field("auszahlungsbetrag","Auszahlung","Importe cobrado","Lo que llega a tu cuenta: neto más gastos reembolsados.",e)}
+      ${field("ch_fx","Tipo de cambio del mes","1 CHF en euros (opcional)","Si lo dejas vacío se usa el de Ajustes (" + String(S.settings.fx).replace(".", ",") + ").",e,{unit:"€"})}</div>
+      <label class="f"><span class="fl">Notas del mes</span><textarea data-s="notas" maxlength="1000" placeholder="Bonus, cambio de salario, días de proyecto…">${esc(e.notas)}</textarea></label>`)}
+    <button class="btn danger" data-act="del">Eliminar la nómina de ${MES_L[ui.m]} ${ui.y}</button>`;
+}
 function tabEvo(){
   const R = rows(); if (!R.length) return emptyState();
+  CUR = "€"; const mix = R.some(r => r.c.ch);
   const years = [...new Set(R.map(r => r.y))];
-  const head = `<div class="row spread"><div class="seg"><button data-act="evo" data-v="mensual" class="${ui.evo === "mensual" ? "on" : ""}">Mensual</button><button data-act="evo" data-v="anual" class="${ui.evo === "anual" ? "on" : ""}">Anual</button></div></div>`;
+  const head = (mix ? `<div class="banner"><span>Los meses en francos se muestran convertidos a euros (1 CHF = ${String(S.settings.fx).replace(".", ",")} €, salvo que el mes tenga su propio cambio).</span></div>` : "") + `<div class="row spread"><div class="seg"><button data-act="evo" data-v="mensual" class="${ui.evo === "mensual" ? "on" : ""}">Mensual</button><button data-act="evo" data-v="anual" class="${ui.evo === "anual" ? "on" : ""}">Anual</button></div></div>`;
   if (ui.evo === "anual") {
-    const A = years.map(y => ({y, a: yearAgg(R.filter(r => r.y === y))})), lb = A.map(x => String(x.y) + (x.a.n < 12 ? "*" : ""));
+    const A = years.map(y => ({y, a: yearAgg(R.filter(r => r.y === y), true)})), lb = A.map(x => String(x.y) + (x.a.n < 12 ? "*" : ""));
     return head + `<div class="card stack"><h2>Bruto y neto disponible por año</h2>${barChart({labels:lb, series:[{name:"Bruto", color:"var(--gross)", values:A.map(x => x.a.brutto)},{name:"Neto disponible", color:"var(--net)", values:A.map(x => x.a.disp)}]})}</div>
       <div class="card stack"><h2>A dónde va lo que no cobras</h2>${barChart({labels:lb, stacked:true, series:[{name:"Impuestos", color:"var(--tax)", values:A.map(x => x.a.tax)},{name:"Pensión", color:"var(--soc)", values:A.map(x => x.a.rv)},{name:"Desempleo", color:"var(--gross)", values:A.map(x => x.a.av)},{name:"Salud + dep.", color:"var(--health)", values:A.map(x => x.a.salud)}]})}</div>
       <div class="card stack"><h2>Neto disponible y carga total (% del bruto)</h2>${lineChart({labels:lb, series:[{name:"Neto disponible", color:"var(--net)", values:A.map(x => x.a.quote)},{name:"Carga total", color:"var(--tax)", values:A.map(x => x.a.carga)}]})}</div>
@@ -514,29 +564,34 @@ function tabEvo(){
   }
   const L = ui.evoYear ? R.filter(r => r.y === ui.evoYear) : R, lb = L.map(r => r.label);
   return head + `<div class="chips"><button class="chip ${ui.evoYear ? "" : "on"}" data-act="evoy" data-v="0">Todo</button>${years.map(y => `<button class="chip ${ui.evoYear === y ? "on" : ""}" data-act="evoy" data-v="${y}">${y}</button>`).join("")}</div>
-    <div class="card stack"><h2>Bruto y neto disponible</h2>${barChart({labels:lb, series:[{name:"Bruto", color:"var(--gross)", values:L.map(r => r.c.brutto)},{name:"Neto disponible", color:"var(--net)", values:L.map(r => r.c.disp)}]})}</div>
-    <div class="card stack"><h2>Deducciones</h2>${barChart({labels:lb, stacked:true, series:[{name:"Impuestos", color:"var(--tax)", values:L.map(r => r.c.tax)},{name:"Pensión + desempleo", color:"var(--soc)", values:L.map(r => r.c.soc)},{name:"Salud + dep.", color:"var(--health)", values:L.map(r => r.c.salud)}]})}</div>
+    <div class="card stack"><h2>Bruto y neto disponible</h2>${barChart({labels:lb, series:[{name:"Bruto", color:"var(--gross)", values:L.map(r => r.c.brutto * r.c.fx)},{name:"Neto disponible", color:"var(--net)", values:L.map(r => r.c.disp * r.c.fx)}]})}</div>
+    <div class="card stack"><h2>Deducciones</h2>${barChart({labels:lb, stacked:true, series:[{name:"Impuestos", color:"var(--tax)", values:L.map(r => r.c.tax * r.c.fx)},{name:"Pensión + desempleo", color:"var(--soc)", values:L.map(r => r.c.soc * r.c.fx)},{name:"Salud + dep.", color:"var(--health)", values:L.map(r => r.c.salud * r.c.fx)}]})}</div>
     <div class="card stack"><h2>Neto disponible (% del bruto)</h2>${lineChart({labels:lb, series:[{name:"Neto disponible", color:"var(--net)", values:L.map(r => r.c.quote)}]})}</div>`;
 }
 function tabAno(){
   const R = rows(); if (!R.length) return emptyState();
   const years = [...new Set(R.map(r => r.y))]; if (!years.includes(ui.year)) ui.year = years[years.length - 1];
-  const L = R.filter(r => r.y === ui.year), a = yearAgg(L), P = R.filter(r => r.y === ui.year - 1), pa = P.length === 12 && L.length === 12 ? yearAgg(P) : null;
+  const L = R.filter(r => r.y === ui.year), chY = L.every(r => r.c.ch), conv = !chY && L.some(r => r.c.ch), g = r => conv ? r.c.fx : 1;
+  CUR = chY ? "CHF" : "€";
+  const a = yearAgg(L, conv), P = R.filter(r => r.y === ui.year - 1), pa = P.length === 12 && L.length === 12 && P.every(r => r.c.ch === chY) && !conv ? yearAgg(P) : null;
+  const fxY = L.length ? L.reduce((x, r) => x + r.c.disp * r.c.fx, 0) / (L.reduce((x, r) => x + r.c.disp, 0) || 1) : S.settings.fx;
+  const otra = chY ? `<div class="card stack"><h2>En euros</h2><div class="small muted">Al cambio medio de 1 CHF = ${fxY.toLocaleString("de-DE",{maximumFractionDigits:4})} €: bruto ≈ ${money(a.brutto * fxY, "€", 0)} · neto disponible ≈ ${money(a.disp * fxY, "€", 0)}. El tipo de cambio se ajusta en Ajustes o en cada mes.</div></div>`
+    : `<div class="card stack"><h2>Año con dos monedas</h2><div class="small muted">Este año tiene meses en euros y en francos; los francos se muestran convertidos a euros.</div></div>`;
   const d = (x, y) => pa && y ? ` <span class="muted small">${x >= y ? "+" : "−"}${pct(Math.abs(x / y - 1) * 100)}</span>` : "";
-  const sinN = S.settings.skip.filter(k => k.startsWith(ui.year + "-")).length, falt = Math.max(0, 12 - L.length - sinN), base = L.filter(r => !n(r.e.steuer_brutto_ez)), B = base.length ? base : L;
-  const pB = a.brutto + falt * median(B.map(r => r.c.brutto)), pD = a.disp + falt * median(B.map(r => r.c.disp)), pSt = a.stBrutto + falt * median(B.map(r => r.c.stBrutto));
+  const sinN = S.settings.skip.filter(k => k.startsWith(ui.year + "-")).length, falt = Math.max(0, 12 - L.length - sinN), base = L.filter(r => r.c.ch ? !(n(r.e.ch_13) + n(r.e.ch_bonus)) : !n(r.e.steuer_brutto_ez)), B = base.length ? base : L;
+  const pB = a.brutto + falt * median(B.map(r => r.c.brutto * g(r))), pD = a.disp + falt * median(B.map(r => r.c.disp * g(r))), pSt = a.stBrutto + falt * median(B.map(r => r.c.stBrutto * g(r)));
   const T = TARIF[ui.year] || TARIF[2026], zones = [[0,T[0],"0 %","Grundfreibetrag: exento"],[T[0]+1,T[1],"14–24 %","Primera zona progresiva"],[T[1]+1,T[2],"24–42 %","Segunda zona progresiva"],[T[2]+1,T[3],"42 %","Spitzensteuersatz"],[T[3]+1,null,"45 %","Reichensteuer"]];
   return `<div class="chips">${years.map(y => `<button class="chip ${ui.year === y ? "on" : ""}" data-act="year" data-v="${y}">${y}</button>`).join("")}</div>
     <div class="hero stack"><span class="label">Neto disponible ${ui.year} · ${L.length}/${12 - sinN} meses${sinN ? " (" + sinN + " sin nómina)" : ""}</span><div class="big">${eur(a.disp)}</div><div class="small muted">${pct(a.quote)} del bruto · carga total ${pct(a.carga)}${d(a.disp, pa && pa.disp)}</div></div>
     <div class="kpis"><div><span class="k">Bruto</span><span class="v">${eur0(a.brutto)}</span></div><div><span class="k">Neto legal</span><span class="v">${eur0(a.netto)}</span></div><div><span class="k">Transferido</span><span class="v">${eur0(a.ausz)}</span></div>
-      <div><span class="k">Lohnsteuer + Soli</span><span class="v">${eur0(a.tax)}</span></div><div><span class="k">RV + AV</span><span class="v">${eur0(a.rv + a.av)}</span></div><div><span class="k">Salud + dep.</span><span class="v">${eur0(a.salud)}</span></div>
+      <div><span class="k">${chY ? "Quellensteuer" : "Lohnsteuer + Soli"}</span><span class="v">${eur0(a.tax)}</span></div><div><span class="k">${chY ? "AHV + ALV + BVG" : "RV + AV"}</span><span class="v">${eur0(a.rv + a.av)}</span></div><div><span class="k">Salud + dep.</span><span class="v">${eur0(a.salud)}</span></div>
       <div><span class="k">Pagos únicos</span><span class="v">${eur0(a.sond)}</span></div><div><span class="k">Media mensual</span><span class="v">${eur0(a.disp / (L.length || 1))}</span></div><div><span class="k">Tipo efectivo</span><span class="v">${pct(a.stBrutto > 0 ? a.tax / a.stBrutto * 100 : 0)}</span></div></div>
     ${falt > 0 ? `<div class="banner"><span><b>Proyección a 12 meses:</b> bruto ${eur0(pB)} · neto disponible ${eur0(pD)}. ${falt === 1 ? "El mes que falta se estima" : "Los " + falt + " meses que faltan se estiman"} con la mediana de un mes ordinario, sin pagos únicos.</span></div>` : ""}
     <div class="card stack"><h2>Meses de ${ui.year}</h2><div class="chartbox"><table class="t"><thead><tr><th>Mes</th><th>Bruto</th><th>Impuestos</th><th>Seg. social</th><th>Disponible</th><th>%</th></tr></thead><tbody>
-      ${L.map(r => `<tr data-act="goto" data-y="${r.y}" data-m="${r.m}"><td>${MES[r.m]}${r.e.notas ? " ·" : ""}</td><td>${eur0(r.c.brutto)}</td><td>${eur0(r.c.tax)}</td><td>${eur0(r.c.soc + r.c.salud)}</td><td>${eur0(r.c.disp)}</td><td>${Math.round(r.c.quote)}</td></tr>`).join("")}</tbody></table></div><div class="small muted">Toca un mes para abrirlo.</div></div>
-    <div class="card stack"><h2>Tarifa del impuesto ${TARIF[ui.year] ? ui.year : "2026"}</h2><div class="small muted">Base fiscal del año: ${eur0(a.stBrutto)}${falt > 0 ? " (proyectada " + eur0(pSt) + ")" : ""}. Orientativo: la renta imponible real (zvE) es menor, porque descuenta cotizaciones y gastos.</div>
+      ${L.map(r => `<tr data-act="goto" data-y="${r.y}" data-m="${r.m}"><td>${MES[r.m]}${r.e.notas ? " ·" : ""}</td><td>${eur0(r.c.brutto * g(r))}</td><td>${eur0(r.c.tax * g(r))}</td><td>${eur0((r.c.soc + r.c.salud) * g(r))}</td><td>${eur0(r.c.disp * g(r))}</td><td>${Math.round(r.c.quote)}</td></tr>`).join("")}</tbody></table></div><div class="small muted">Toca un mes para abrirlo.</div></div>
+    ${chY || conv ? otra : `<div class="card stack"><h2>Tarifa del impuesto ${TARIF[ui.year] ? ui.year : "2026"}</h2><div class="small muted">Base fiscal del año: ${eur0(a.stBrutto)}${falt > 0 ? " (proyectada " + eur0(pSt) + ")" : ""}. Orientativo: la renta imponible real (zvE) es menor, porque descuenta cotizaciones y gastos.</div>
       ${zones.map(z => `<div class="zone ${pSt >= z[0] && (z[1] === null || pSt <= z[1]) ? "on" : ""}"><span><b>${z[0].toLocaleString("de-DE")} €${z[1] ? " – " + z[1].toLocaleString("de-DE") + " €" : " en adelante"}</b><br><span class="muted small">${z[3]}</span></span><b>${z[2]}</b></div>`).join("")}
-      <div class="small muted">Solidaritätszuschlag: 5,5 % solo si el impuesto anual supera ${(SOLI_FG[ui.year] || SOLI_FG[2026]).toLocaleString("de-DE")} €. Kirchensteuer: no aplica.</div></div>`;
+      <div class="small muted">Solidaritätszuschlag: 5,5 % solo si el impuesto anual supera ${(SOLI_FG[ui.year] || SOLI_FG[2026]).toLocaleString("de-DE")} €. Kirchensteuer: no aplica.</div></div>`}`;
 }
 function tabRev(){
   const F = findings(); if (!Object.keys(S.months).length) return emptyState();
@@ -561,8 +616,10 @@ function tabCfg(){
       <div class="small muted">${nM} nómina(s) guardadas solo en este dispositivo. ${days === null ? "Aún no has hecho ninguna copia desde esta app." : days === 0 ? "Última copia: hoy." : "Última copia: hace " + days + " día(s)."}</div>
       <div class="row"><button class="btn primary" data-act="export">Exportar copia</button><button class="btn" data-act="import">Importar copia</button>${localStorage.getItem(LS_PREV) ? `<button class="btn" data-act="undo">Deshacer última importación</button>` : ""}</div>
       <input type="file" id="file" accept=".json,application/json" hidden></div>
+    <div class="card stack"><h2>Moneda</h2><div class="small muted">Cada nómina se guarda en su moneda (euros en Alemania, francos en Suiza). Este tipo de cambio solo sirve para comparar años y ver los francos en euros.</div>
+      <label class="f"><span class="fl">1 CHF en euros</span><input class="txt" inputmode="decimal" data-cfg="fx" value="${String(S.settings.fx).replace(".", ",")}"></label></div>
     <div class="card stack"><h2>Privacidad</h2><div class="small muted">Esta app es un único archivo sin servidor: no carga nada externo y el navegador tiene bloqueada cualquier conexión de salida. Tus datos no salen del dispositivo salvo en las copias que exportes tú.</div>
-      <div class="row"><button class="btn danger" data-act="wipe">Borrar todos los datos</button></div><div class="small muted">Nómina Tracker v${VER}.3</div></div>`;
+      <div class="row"><button class="btn danger" data-act="wipe">Borrar todos los datos</button></div><div class="small muted">Nómina Tracker v${VER}.4</div></div>`;
 }
 const emptyState = () => `<div class="card stack" style="text-align:center;padding:28px 16px"><div class="muted">Todavía no hay nóminas.</div><div class="row" style="justify-content:center"><button class="btn primary" data-act="import">Importar copia</button><button class="btn" data-act="tab" data-tab="mes">Añadir a mano</button></div><input type="file" id="file" accept=".json,application/json" hidden></div>`;
 
@@ -587,7 +644,7 @@ function download(name, text){
 async function doExport(){
   let plain = !K;
   if (K) { const r = await ask({title:"Exportar copia", html:"La copia cifrada solo se abre con tu contraseña actual. La copia sin cifrar la puede leer cualquiera que tenga el archivo.", ok:"Cifrada (recomendada)", extra:`<button type="button" class="linkbtn" data-choice="plain">Exportar sin cifrar</button>`}); if (!r) return; plain = r.choice === "plain"; }
-  const stamp = new Date().toISOString().slice(0,10), payload = {app:APP, v:VER, exported:new Date().toISOString(), months:S.months, skip:S.settings.skip};
+  const stamp = new Date().toISOString().slice(0,10), payload = {app:APP, v:VER, exported:new Date().toISOString(), months:S.months, skip:S.settings.skip, fx:S.settings.fx};
   download(`nomina_backup_${stamp}${plain ? "" : "_cifrada"}.json`, JSON.stringify(plain ? payload : await encrypt(payload), null, plain ? 2 : 0));
   S.settings.lastExport = Date.now(); save(true); render(true);
 }
@@ -607,6 +664,7 @@ async function doImport(file){
     const prev = localStorage.getItem(LS); if (prev) localStorage.setItem(LS_PREV, prev);
     S.months = mode === "merge" ? {...S.months, ...months} : months;
     S.settings.skip = cleanSkip([...(mode === "merge" ? S.settings.skip : []), ...cleanSkip(raw.skip)]).filter(x => !S.months[x]);
+    if (validFx(Number(raw.fx))) S.settings.fx = Number(raw.fx);
     await save(true); const last = sorted().pop(); ui.y = last.y; ui.m = last.m; ui.year = last.y; ui.tab = "mes"; render();
     toast(nNew + " nómina(s) importadas" + (dropped && !nOld ? " · " + dropped + " valor(es) descartados" : ""));
   } catch (err) { await ask({title:"No se pudo importar", html:esc(err instanceof SyntaxError ? "El archivo no es un JSON válido." : err.message), cancel:"", ok:"Entendido"}); }
@@ -660,8 +718,8 @@ document.addEventListener("click", async ev => {
   else if (a === "help") { ui.help.has(b.dataset.k) ? ui.help.delete(b.dataset.k) : ui.help.add(b.dataset.k); render(true); }
   else if (a === "pm") { const inp = b.parentElement.querySelector("input"); inp.value = inp.value.startsWith("-") ? inp.value.slice(1) : "-" + inp.value; commit(inp); }
   else if (a === "new" || a === "new-copy") { const e = emptyEntry(ui.y, ui.m);
-    if (a === "new-copy") { const p = sorted().filter(r => r.y < ui.y || (r.y === ui.y && r.m < ui.m)).pop().e; LFD_COPY.forEach(f => e[f] = p[f] ?? ""); e.empresa = p.empresa; e.aseguradora = p.aseguradora; }
-    S.months[k] = e; S.settings.skip = S.settings.skip.filter(x => x !== k); ui.open = new Set(a === "new" ? ["comp","brutto"] : ["brutto","neto"]); save(true); render(); }
+    if (a === "new-copy") { const p = sorted().filter(r => r.y < ui.y || (r.y === ui.y && r.m < ui.m)).pop().e; (p.pais === "ch" ? CH_COPY : LFD_COPY).forEach(f => e[f] = p[f] ?? ""); e.empresa = p.empresa; e.aseguradora = p.aseguradora; e.pais = p.pais || "de"; }
+    S.months[k] = e; S.settings.skip = S.settings.skip.filter(x => x !== k); ui.open = new Set(e.pais === "ch" ? ["chlohn","chabz"] : a === "new" ? ["comp","brutto"] : ["brutto","neto"]); save(true); render(); }
   else if (a === "del") { if (await ask({title:"Eliminar " + MES_L[ui.m] + " " + ui.y, html:"Se borra la nómina de este mes. No se puede deshacer.", ok:"Eliminar", danger:true})) { delete S.months[k]; save(true); render(); } }
   else if (a === "fix-empresa") { let c = 0; sorted().forEach(r => { const x = autoEmpresa(r.y, r.m); if (x !== "other" && r.e.empresa !== x) { r.e.empresa = x; c++; } }); save(true); render(true); toast("Empresa corregida en " + c + " mes(es)"); }
   else if (a === "fix-skip") { S.settings.skip = cleanSkip([...S.settings.skip, ...b.dataset.keys.split(",")]).filter(x => !S.months[x]); save(true); render(true); }
@@ -687,16 +745,19 @@ function commit(inp){
   const e = S.months[key(ui.y, ui.m)]; if (!e) return; const f = inp.dataset.f; if (!NUM_SET.has(f)) return;
   const v = parseNum(inp.value); inp.parentElement.style.borderColor = v === null ? "var(--tax)" : "";
   if (v === null) return;
-  e[f] = inp.value.trim() === "" ? "" : String(round2(v)); save(); refreshSummary();
+  if (f === "ch_fx" && inp.value.trim() !== "" && !validFx(v)) { inp.parentElement.style.borderColor = "var(--tax)"; return; }
+  e[f] = inp.value.trim() === "" ? "" : String(f === "ch_fx" ? Math.round(v * 1e4) / 1e4 : round2(v)); save(); refreshSummary();
 }
 document.addEventListener("input", ev => { const t = ev.target; if (t.dataset.f) commit(t); else if (t.dataset.s === "notas") { const e = S.months[key(ui.y, ui.m)]; if (e) { e.notas = t.value.slice(0, 1000); save(); } } });
 document.addEventListener("change", ev => { const t = ev.target, e = S.months[key(ui.y, ui.m)];
   if (t.id === "file") { if (t.files[0]) doImport(t.files[0]); t.value = ""; return; }
   if (t.dataset.cfg === "autolock") { S.settings.autolock = +t.value; save(true); return; }
+  if (t.dataset.cfg === "fx") { const v = parseNum(t.value); if (v !== null && validFx(v)) { S.settings.fx = Math.round(v * 1e4) / 1e4; save(true); toast("Tipo de cambio guardado"); } else toast("Pon un valor entre 0,5 y 2"); render(true); return; }
   if (!e) return;
   if (t.dataset.s === "empresa" && EMPRESAS.some(x => x.id === t.value)) { e.empresa = t.value; save(true); render(true); }
   else if (t.dataset.s === "aseguradora" && ASEG.some(x => x.id === t.value)) { e.aseguradora = t.value; save(true); render(true); }
-  else if (t.dataset.f) { commit(t); const v = parseNum(t.value); if (v !== null && t.value.trim() !== "") t.value = String(round2(v)).replace(".", ","); save(true); }
+  else if (t.dataset.s === "pais" && PAISES.some(x => x.id === t.value)) { e.pais = t.value; ui.open = new Set(["ctx"]); save(true); render(true); }
+  else if (t.dataset.f) { commit(t); const v = parseNum(t.value); if (v !== null && t.value.trim() !== "" && t.dataset.f !== "ch_fx") t.value = String(round2(v)).replace(".", ","); save(true); }
   else save(true); });
 document.addEventListener("toggle", ev => { const d = ev.target; if (d.dataset && d.dataset.sec) d.open ? ui.open.add(d.dataset.sec) : ui.open.delete(d.dataset.sec); }, true);
 document.addEventListener("visibilitychange", () => {
