@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-wwYNfYGq5B2Qyq1oStSNxPpT9/R8GKPeHrRvciMIswI='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-4A2Kve+0E8Fh8Sb5YIDPcRCxiHNw46ymzuKktvNBpII='; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Nómina</title>
@@ -118,7 +118,7 @@ nav.tabs button{border:0;background:none;padding:8px 0 7px;display:flex;flex-dir
 nav.tabs button.on{color:var(--accent)}
 nav.tabs svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav.tabs .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--warn);color:#fff;font-size:10px;border-radius:999px;min-width:16px;height:16px;line-height:16px;padding:0 4px}
-.overlay{position:fixed;inset:0;background:rgba(8,12,14,.55);display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
+.overlay{position:fixed;inset:0;background:rgba(8,12,14,.55);display:flex;align-items:flex-end;justify-content:center;z-index:85;padding:12px;padding-bottom:max(12px,env(safe-area-inset-bottom,0px))}
 @media (min-width:560px){.overlay{align-items:center}}
 .sheet{background:var(--surface);border-radius:18px;padding:18px;width:100%;max-width:440px;max-height:88dvh;overflow:auto;display:flex;flex-direction:column;gap:12px}
 .sheet h3{margin:0;font-size:17px}
@@ -138,12 +138,14 @@ nav.tabs .badge{position:absolute;top:4px;left:calc(50% + 6px);background:var(--
 .zone.on{background:var(--accent-soft)}
 .btn.primary.danger{background:var(--tax);border-color:var(--tax);color:#fff}
 .btn:disabled{opacity:.5}
+input[type=checkbox]{width:18px;height:18px;accent-color:var(--accent)}
 </style>
 </head>
 <body>
 <div id="lock" hidden><form autocomplete="off">
   <div class="big">🔒</div><h2>Nómina</h2><div class="muted small">Datos cifrados. Introduce tu contraseña.</div>
   <input class="txt" id="lockpass" type="password" autocomplete="current-password" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Contraseña">
+  <label class="row small muted" style="justify-content:center"><input type="checkbox" id="lockshow"> Mostrar contraseña</label>
   <button class="btn primary">Desbloquear</button><div class="small" id="lockmsg" style="color:var(--tax);min-height:18px"></div>
   <button type="button" class="linkbtn" id="lockreset">He olvidado la contraseña</button></form></div>
 <div id="app">
@@ -268,7 +270,7 @@ const now = new Date();
 const ui = {tab:"mes", y:now.getFullYear(), m:now.getMonth(), evo:"mensual", evoYear:0, year:now.getFullYear(), open:new Set(), help:new Set()};
 let K = null;            /* {key:CryptoKey, salt:b64, iter} mientras está desbloqueada */
 let lockedRec = null;    /* registro cifrado pendiente de desbloquear */
-let hiddenAt = 0, saveTimer = 0, saveChain = Promise.resolve(), saveFailed = false;
+let hiddenAt = 0, saveTimer = 0, saveChain = Promise.resolve(), saveFailed = false, locking = false;
 
 const sorted = () => Object.keys(S.months).map(k => { const [y,m] = k.split("-").map(Number); return {k, y, m, e:S.months[k]}; })
   .sort((a,b) => a.y - b.y || a.m - b.m);
@@ -366,12 +368,14 @@ async function decrypt(rec, pass){
   return {data: JSON.parse(td.decode(pt)), key:{key:k, salt:rec.kdf.salt, iter:rec.kdf.iter}};
 }
 async function persist(){
+  if (lockedRec || locking) return;                         /* bloqueada: en memoria no hay datos, no se escribe nada */
   const data = {months:S.months, settings:S.settings};
   const rec = K ? await encrypt(data) : {app:APP, v:VER, enc:false, data};
   localStorage.setItem(LS, JSON.stringify(rec));
 }
 function save(immediate){
-  clearTimeout(saveTimer);
+  clearTimeout(saveTimer); saveTimer = 0;
+  if (lockedRec || locking) return saveChain;
   if (!immediate) { saveTimer = setTimeout(() => save(true), 300); return saveChain; }
   saveChain = saveChain.then(persist).then(() => { saveFailed = false; }, err => { saveFailed = true; toast("⚠ No se pudo guardar: " + (err && err.name || "error")); });
   return saveChain;
@@ -415,9 +419,11 @@ function ask({title, html="", fields=[], ok="Aceptar", cancel="Cancelar", danger
       ${fields.map(f => f.type === "select"
         ? `<label class="f"><span class="fl">${esc(f.label)}</span><select name="${f.name}">${f.options.map(([v,l]) => `<option value="${esc(v)}"${v == f.value ? " selected" : ""}>${esc(l)}</option>`).join("")}</select></label>`
         : `<label class="f"><span class="fl">${esc(f.label)}</span><input class="txt" name="${f.name}" type="${f.type || "text"}" placeholder="${esc(f.placeholder || "")}" value="${esc(f.value || "")}" ${f.type === "password" ? 'autocomplete="' + (f.ac || "current-password") + '"' : ""} autocapitalize="off" autocorrect="off" spellcheck="false"></label>`).join("")}
+      ${fields.some(f => f.type === "password") ? `<label class="row small muted"><input type="checkbox" data-showpw> Mostrar contraseña</label>` : ""}
       ${extra}<div class="actions">${cancel ? `<button type="button" class="btn" data-x>${esc(cancel)}</button>` : ""}<button class="btn primary${danger ? " danger" : ""}">${esc(ok)}</button></div></form>`;
     const done = v => { o.remove(); res(v); };
     o.addEventListener("click", ev => { if (ev.target === o || ev.target.closest("[data-x]")) done(null); const c = ev.target.closest("[data-choice]"); if (c) done({choice:c.dataset.choice}); });
+    o.addEventListener("change", ev => { if (ev.target.matches("[data-showpw]")) o.querySelectorAll("input[name]").forEach(i => { if (i.type === "password" || i.dataset.pw) { i.dataset.pw = 1; i.type = ev.target.checked ? "text" : "password"; } }); });
     o.firstChild.addEventListener("submit", ev => { ev.preventDefault(); done(Object.fromEntries(new FormData(ev.target))); });
     document.body.appendChild(o); const first = o.querySelector("input,select"); if (first) first.focus();
   });
@@ -556,7 +562,7 @@ function tabCfg(){
       <div class="row"><button class="btn primary" data-act="export">Exportar copia</button><button class="btn" data-act="import">Importar copia</button>${localStorage.getItem(LS_PREV) ? `<button class="btn" data-act="undo">Deshacer última importación</button>` : ""}</div>
       <input type="file" id="file" accept=".json,application/json" hidden></div>
     <div class="card stack"><h2>Privacidad</h2><div class="small muted">Esta app es un único archivo sin servidor: no carga nada externo y el navegador tiene bloqueada cualquier conexión de salida. Tus datos no salen del dispositivo salvo en las copias que exportes tú.</div>
-      <div class="row"><button class="btn danger" data-act="wipe">Borrar todos los datos</button></div><div class="small muted">Nómina Tracker v${VER}.2</div></div>`;
+      <div class="row"><button class="btn danger" data-act="wipe">Borrar todos los datos</button></div><div class="small muted">Nómina Tracker v${VER}.3</div></div>`;
 }
 const emptyState = () => `<div class="card stack" style="text-align:center;padding:28px 16px"><div class="muted">Todavía no hay nóminas.</div><div class="row" style="justify-content:center"><button class="btn primary" data-act="import">Importar copia</button><button class="btn" data-act="tab" data-tab="mes">Añadir a mano</button></div><input type="file" id="file" accept=".json,application/json" hidden></div>`;
 
@@ -618,15 +624,24 @@ async function setPassword(change){
   localStorage.removeItem(LS_PREV);                       /* no dejar copias antiguas sin cifrar */
   await save(true); render(true); toast("Datos cifrados");
 }
-function lock(){ if (!K) return; clearTimeout(saveTimer); saveChain.then(persist).catch(() => {}).then(() => {
-  lockedRec = JSON.parse(localStorage.getItem(LS)); K = null; S.months = {}; $("#view").innerHTML = ""; document.querySelectorAll(".overlay").forEach(o => o.remove()); showLock(); }); }
+function lock(){
+  if (!K || locking || lockedRec) return;
+  clearTimeout(saveTimer); saveTimer = 0;
+  const data = {months:S.months, settings:S.settings};
+  locking = true;                                           /* desde aquí persist() queda vetado; se cifra aquí mismo */
+  saveChain = saveChain.then(() => encrypt(data)).then(rec => {
+    localStorage.setItem(LS, JSON.stringify(rec));
+    lockedRec = rec; K = null; S.months = {}; $("#view").innerHTML = ""; document.querySelectorAll(".overlay").forEach(o => o.remove()); showLock();
+  }).catch(() => { toast("⚠ No se pudo bloquear"); }).then(() => { locking = false; });
+}
 let fails = 0;
 function showLock(){
-  const L = $("#lock"); L.hidden = false; $("#app").hidden = true; const inp = $("#lockpass"); inp.value = ""; $("#lockmsg").textContent = ""; setTimeout(() => inp.focus(), 50);
+  const L = $("#lock"); L.hidden = false; $("#app").hidden = true; const inp = $("#lockpass"); inp.value = ""; inp.type = "password"; $("#lockshow").checked = false; $("#lockmsg").textContent = ""; setTimeout(() => inp.focus(), 50);
 }
 async function tryUnlock(pass){
   const msg = $("#lockmsg"), btn = $("#lock button"); btn.disabled = true; msg.textContent = "Descifrando…";
   await new Promise(r => setTimeout(r, Math.min(8000, fails ? 400 * 2 ** (fails - 1) : 0)));      /* frena los intentos repetidos */
+  if (!lockedRec || lockedRec.enc !== true || !lockedRec.kdf || typeof lockedRec.ct !== "string") { msg.textContent = "Los datos guardados están dañados: ninguna contraseña los abrirá. Usa «He olvidado la contraseña» e importa tu copia."; btn.disabled = false; return; }
   try { const {data, key:k} = await decrypt(lockedRec, pass); K = k; lockedRec = null; fails = 0; loadData(data); $("#lock").hidden = true; $("#app").hidden = false; $("#lockpass").value = ""; start(); }
   catch (_) { fails++; msg.textContent = "Contraseña incorrecta."; $("#lockpass").select(); }
   btn.disabled = false;
@@ -688,6 +703,7 @@ document.addEventListener("visibilitychange", () => {
   if (document.hidden) { hiddenAt = Date.now(); if (saveTimer) save(true); if (K && S.settings.autolock === 0) lock(); }
   else if (K && hiddenAt && Date.now() - hiddenAt > S.settings.autolock * 60000) lock(); });
 window.addEventListener("pagehide", () => { if (saveTimer) save(true); });
+$("#lockshow").addEventListener("change", ev => { $("#lockpass").type = ev.target.checked ? "text" : "password"; });
 $("#lock form").addEventListener("submit", ev => { ev.preventDefault(); tryUnlock($("#lockpass").value); });
 $("#lockreset").addEventListener("click", async () => { const r = await ask({title:"He olvidado la contraseña", html:"No se puede recuperar. Lo único posible es borrar los datos cifrados de este dispositivo y volver a importar una copia. Escribe <b>BORRAR</b> para continuar.", fields:[{name:"t", label:"Confirmación"}], ok:"Borrar datos", danger:true});
   if (r && r.t.trim().toUpperCase() === "BORRAR") { localStorage.removeItem(LS); localStorage.removeItem(LS_PREV); location.reload(); } });
